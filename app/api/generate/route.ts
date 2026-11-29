@@ -158,7 +158,7 @@ export async function POST(request: NextRequest) {
     };
 
     const client = new OpenAI({ apiKey });
-    const request = {
+    const apiRequest = {
       model,
       store: false,
       max_output_tokens: 4800,
@@ -172,7 +172,7 @@ export async function POST(request: NextRequest) {
     if (process.env.OPENAI_LIVE_TREND_RESEARCH !== "false") {
       try {
         response = await client.responses.create({
-          ...request,
+          ...apiRequest,
           tools: [{ type: "web_search", search_context_size: "medium" }],
           tool_choice: "required"
         });
@@ -180,7 +180,7 @@ export async function POST(request: NextRequest) {
       } catch (error) {
         const message = error instanceof Error ? error.message : "";
         if (!/web_search|tool.*not supported|does not support.*tool|unsupported.*tool/i.test(message)) throw error;
-        response = await client.responses.create(request);
+        response = await client.responses.create(apiRequest);
       }
     } else {
       response = await client.responses.create(request);
