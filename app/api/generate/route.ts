@@ -9,6 +9,9 @@ type Generated = {
   title: string; hook: string; concept: string; duration: string;
   timeline: string[]; script: string[]; shots: string[]; overlays: string[];
   cta: string; caption: string; hashtags: string[]; music: string; note: string; metric: string;
+  viralScore: { total: number; hook: number; retention: number; shareability: number; originality: number; audienceFit: number; reasoning: string; improvements: string[] };
+  trendInsights: string[];
+  trendSources: { title: string; url: string }[];
 };
 
 const stationNames: Record<Mode, string> = {
@@ -33,13 +36,17 @@ const stationBriefs: Record<Mode, string> = {
   roportaj: "Katılımcı izinlerini gözeten doğal sokak/gönüllü/bağışçı röportajı tasarla. Farklı kişilerden gerçekten farklı cevaplar alınmasını sağlayacak açık uçlu sorular yaz; katılımcı cevaplarını önceden uydurma, örnek cevap gerekiyorsa örnek olduğunu belirt."
 };
 
-const required = ["title","hook","concept","duration","timeline","script","shots","overlays","cta","caption","hashtags","music","note","metric"] as const;
+const required = ["title","hook","concept","duration","timeline","script","shots","overlays","cta","caption","hashtags","music","note","metric","viralScore","trendInsights","trendSources"] as const;
 function cleanString(value: unknown, fallback = "") {
   return typeof value === "string" ? value.trim().slice(0, 4000) : fallback;
 }
 function cleanList(value: unknown, fallback: string[], max = 12) {
   if (!Array.isArray(value)) return fallback;
   return value.filter((x): x is string => typeof x === "string").map(x => x.trim()).filter(Boolean).slice(0, max);
+}
+function boundedScore(value: unknown, max: number) {
+  const n = Number(value);
+  return Number.isFinite(n) ? Math.max(0, Math.min(max, Math.round(n))) : 0;
 }
 function parseOutput(raw: string): Generated {
   const text = raw.trim().replace(/^\x60\x60\x60(?:json)?\s*/i, "").replace(/\s*\x60\x60\x60$/, "");
@@ -65,7 +72,23 @@ function parseOutput(raw: string): Generated {
     hashtags: cleanList(parsed.hashtags, ["#Mersin", "#dayanışma", "#iyilik"], 15),
     music: cleanString(parsed.music, "Doğal ortam sesi ve sade enstrümantal"),
     note: cleanString(parsed.note),
-    metric: cleanString(parsed.metric, "İzlenme süresi · paylaşım · kaydetme")
+    metric: cleanString(parsed.metric, "İzlenme süresi · paylaşım · kaydetme"),
+    viralScore: {
+      total: boundedScore((parsed.viralScore as Record<string, unknown>)?.total, 100),
+      hook: boundedScore((parsed.viralScore as Record<string, unknown>)?.hook, 20),
+      retention: boundedScore((parsed.viralScore as Record<string, unknown>)?.retention, 25),
+      shareability: boundedScore((parsed.viralScore as Record<string, unknown>)?.shareability, 20),
+      originality: boundedScore((parsed.viralScore as Record<string, unknown>)?.originality, 20),
+      audienceFit: boundedScore((parsed.viralScore as Record<string, unknown>)?.audienceFit, 15),
+      reasoning: cleanString((parsed.viralScore as Record<string, unknown>)?.reasoning),
+      improvements: cleanList((parsed.viralScore as Record<string, unknown>)?.improvements, [], 6)
+    },
+    trendInsights: cleanList(parsed.trendInsights, [], 6),
+    trendSources: Array.isArray(parsed.trendSources)
+      ? parsed.trendSources.filter((x): x is Record<string, unknown> => !!x && typeof x === "object")
+          .map(x => ({ title: cleanString(x.title, "Kaynak"), url: cleanString(x.url) }))
+          .filter(x => /^https:\/\//i.test(x.url)).slice(0, 6)
+      : []
   };
 }
 
@@ -101,8 +124,15 @@ export async function POST(request: NextRequest) {
       "Derneğin yapmadığı faaliyeti, gerçekleşmemiş etkinliği, bağış miktarını, aile hikâyesini, istatistiği veya sonucu asla uydurma. Bilgi eksikse [DERNEKTEN TEYİT] şeklinde işaretle.",
       "Önceki içerik başlıklarını tekrar etme; aynı açıyı, diyalog kalıbını, cümleleri veya finali kopyalama. Her üretimde yeni yaratıcı yaklaşım seç.",
       "Sadece başlıkları değiştirme. Script, timeline, shots, overlays, caption ve CTA aynı fikri tutarlı biçimde taşısın.",
+      "Amaç yalnızca içerik doldurmak değil: ilk saniyede durduran, izlenmeye devam ettiren, paylaşılma/kaydedilme nedeni olan, derneğin gerçek kimliğine uyan özgün kısa video tasarlamak.",
+      "Her üretimden önce erişilebilir güncel kısa video formatlarını ve STK/yardım alanındaki anlatım örneklerini web üzerinden araştır. Araştırmayı Instagram/TikTok/YouTube'un özel algoritmasına veya canlı trend paneline erişimin varmış gibi sunma; yalnızca kamuya açık kaynaklardan çıkarım yap.",
+      "Araştırmadan çıkan formatı kopyalama. Mekaniğini çöz ve Dilara Ceylan Yardım Derneği'nin gerçek faaliyetlerine özgün biçimde uyarla. Kaynak göstermeden 'şu an trend' veya doğrulanmamış izlenme sayısı iddia etme.",
+      "Viral potansiyel puanı gerçek izlenme tahmini veya başarı garantisi değildir. 100 üzerinden editoryal değerlendirmedir: hook 20, retention 25, shareability 20, originality 20, audienceFit 15. Puanı gerekçelendir; zayıf alanları iyileştirme maddeleriyle açıkla.",
+      "İçerik klişe, genel geçer, bağış dilenciliği gibi veya duyguyu sömüren bir yaklaşım olmasın. İnsan onurunu, çocuk mahremiyetini ve doğrulanmış bilgi ilkesini koru.",
+      "Her üretim önceki başlıklardan, senaryolardan ve fikir açılarından belirgin biçimde farklı olsun. Sadece kelimeleri değiştirerek tekrar üretme.",
+      "Sohbetlerde doğal, ritimli, en az iki özgün başkan cevabı ve derinleştirici takip sorusu; dağıtımda sahada gerçekten çekilebilecek görüntüler; eğlencede zararsız ekip mizahı üret.",
       "Yanıtı yalnızca geçerli JSON olarak ver. Markdown çiti, açıklama veya JSON dışında metin ekleme.",
-      "JSON şeması: {title:string,hook:string,concept:string,duration:string,timeline:string[],script:string[],shots:string[],overlays:string[],cta:string,caption:string,hashtags:string[],music:string,note:string,metric:string}."
+      "JSON şeması: {title:string,hook:string,concept:string,duration:string,timeline:string[],script:string[],shots:string[],overlays:string[],cta:string,caption:string,hashtags:string[],music:string,note:string,metric:string,viralScore:{total:number,hook:number,retention:number,shareability:number,originality:number,audienceFit:number,reasoning:string,improvements:string[]},trendInsights:string[],trendSources:{title:string,url:string}[]}."
     ].join("\n");
 
     const user = {
@@ -119,21 +149,57 @@ export async function POST(request: NextRequest) {
         "Sohbet istasyonunda Başkanın en az iki ayrı, konuya özgü cevabı ve sunucunun en az bir derinleştirici takip sorusu bulunsun.",
         "Röportaj istasyonunda katılımcıların gerçek cevaplarını uydurma; soru ve kurgu planı ver.",
         "Kampanya istasyonunda altı günün her biri farklı bir anlatı işlevine sahip olsun.",
-        "Performans verisi verilmişse yalnızca fikir seçimini desteklemek için kullan; veri olmayan sonuç iddia etme."
+        "Performans verisi verilmişse önce en iyi performanslı içeriklerin konu, açılış, format ve paylaşım/kaydetme örüntülerini çıkar; bunları kopyalama, yeni bir yaratıcı açıya dönüştür. Veri olmayan sonuç iddia etme.",
+        "Her içerik için ilk 1-2 saniyede görsel veya sözlü bir merak unsuru, orta bölümde ritim/merak yenilemesi ve finalde doğal bir paylaşma/yorum/kaydetme nedeni tasarla.",
+        "Senaryo gerçekten çekilebilir olmalı; sahte aile hikâyesi, sahte diyalog belgeseli, doğrulanmamış rakam veya gerçekleşmemiş faaliyet üretme.",
+        "Trend kaynakları yalnızca gerçekten web araştırmasında görülen kamuya açık sayfalar olmalı; kaynak bulunamazsa trendSources boş dizi olsun ve bunu trendInsights içinde dürüstçe belirt.",
+        "Üretimden önce kendi taslağını sessizce eleştir: ilk saniye yeterince güçlü mü, izleyici neden kalır, neden paylaşır, fikir gerçekten yeni mi? Zayıfsa düzelt ve yalnızca geliştirilmiş son sürümü döndür."
       ]
     };
 
-    const response = await new OpenAI({ apiKey }).responses.create({
+    const client = new OpenAI({ apiKey });
+    const request = {
       model,
       store: false,
-      max_output_tokens: 3600,
+      max_output_tokens: 4800,
       input: [
-        { role: "system", content: system },
-        { role: "user", content: JSON.stringify(user) }
+        { role: "system" as const, content: system },
+        { role: "user" as const, content: JSON.stringify(user) }
       ]
-    });
+    };
+    let response;
+    let liveTrendResearch = false;
+    if (process.env.OPENAI_LIVE_TREND_RESEARCH !== "false") {
+      try {
+        response = await client.responses.create({
+          ...request,
+          tools: [{ type: "web_search", search_context_size: "medium" }],
+          tool_choice: "required"
+        });
+        liveTrendResearch = response.output.some((item: { type?: string }) => item.type === "web_search_call");
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "";
+        if (!/web_search|tool.*not supported|does not support.*tool|unsupported.*tool/i.test(message)) throw error;
+        response = await client.responses.create(request);
+      }
+    } else {
+      response = await client.responses.create(request);
+    }
     const generated = parseOutput(response.output_text || "");
-    return NextResponse.json({ ...generated, provider: "openai", model });
+    const citations = (response.output as unknown as Array<{ type?: string; content?: Array<{ annotations?: Array<{ type?: string; title?: string; url?: string }> }> }>)
+      .flatMap(item => item.content || [])
+      .flatMap(part => part.annotations || [])
+      .filter(a => a.type === "url_citation" && typeof a.url === "string" && /^https:\/\//i.test(a.url))
+      .map(a => ({ title: a.title || "Trend araştırma kaynağı", url: a.url! }))
+      .filter((item, index, all) => all.findIndex(x => x.url === item.url) === index)
+      .slice(0, 6);
+    return NextResponse.json({
+      ...generated,
+      trendSources: citations.length ? citations : generated.trendSources,
+      liveTrendResearch,
+      provider: "openai",
+      model
+    });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Yapay zekâ üretimi başarısız.";
     return NextResponse.json({ error: message.slice(0, 500) }, { status: 500 });
