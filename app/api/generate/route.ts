@@ -201,7 +201,14 @@ export async function POST(request: NextRequest) {
       model
     });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Yapay zekâ üretimi başarısız.";
-    return NextResponse.json({ error: message.slice(0, 500) }, { status: 500 });
+    const rawMessage = error instanceof Error ? error.message : "Yapay zekâ üretimi başarısız.";
+    const invalidKey = /incorrect api key|invalid api key|authentication_error/i.test(rawMessage);
+    const quotaIssue = /insufficient_quota|billing hard limit|quota exceeded/i.test(rawMessage);
+    const message = invalidKey
+      ? "OpenAI API anahtarı geçersiz. Vercel Production ve Preview ortamlarında OPENAI_API_KEY değişkenini güncelleyin."
+      : quotaIssue
+        ? "OpenAI kullanım kotası veya faturalandırma sınırına ulaşıldı. OpenAI hesabının kullanım ve faturalandırma ayarlarını kontrol edin."
+        : rawMessage.slice(0, 500);
+    return NextResponse.json({ error: message }, { status: invalidKey || quotaIssue ? 503 : 500 });
   }
 }
