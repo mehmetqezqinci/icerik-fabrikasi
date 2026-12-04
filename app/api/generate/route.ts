@@ -183,7 +183,7 @@ export async function POST(request: NextRequest) {
         response = await client.responses.create(apiRequest);
       }
     } else {
-      response = await client.responses.create(request);
+      response = await client.responses.create(apiRequest);
     }
     const generated = parseOutput(response.output_text || "");
     const citations = (response.output as unknown as Array<{ type?: string; content?: Array<{ annotations?: Array<{ type?: string; title?: string; url?: string }> }> }>)
