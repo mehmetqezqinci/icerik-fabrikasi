@@ -58,6 +58,9 @@ function parseOutput(raw: string): Generated {
     parsed = JSON.parse(text.slice(start, end + 1));
   }
   for (const key of required) if (!(key in parsed)) throw new Error("Üretim yanıtında eksik alan var: " + key);
+  const textFields = ["title", "hook", "concept", "cta", "caption"];
+  for (const key of textFields) if (typeof parsed[key] !== "string" || !(parsed[key] as string).trim()) throw new Error("Yapay zekâ boş içerik döndürdü (" + key + "). Lütfen yeniden deneyin; sorun sürerse OpenAI API anahtarı ve model erişimini kontrol edin.");
+  for (const key of ["timeline", "script", "shots"]) if (!Array.isArray(parsed[key]) || !(parsed[key] as unknown[]).some(x => typeof x === "string" && x.trim())) throw new Error("Yapay zekâ içerik planını eksik döndürdü (" + key + "). Lütfen yeniden deneyin.");
   return {
     title: cleanString(parsed.title, "Yeni içerik"),
     hook: cleanString(parsed.hook),
