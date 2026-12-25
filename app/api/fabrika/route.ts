@@ -1,0 +1,61 @@
+import { NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/auth";
+import { db } from "@/lib/db";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+let hazir: Promise<unknown> | undefined;
+function tablolar() {
+  if (!hazir) {
+    const sql = db();
+    hazir = sql`create table if not exists fabrika_kayit (id bigint primary key, icerik jsonb not null, silindi boolean not null default false, guncellendi timestamptz not null default now())`
+      .then(() => sql`create table if not exists fabrika_ayar (anahtar text primary key, deger jsonb not null, guncellendi timestamptz not null default now())`)
+      .catch((error: unknown) => { hazir = undefined; throw error; });
+  }
+  return hazir;
+}
+async function yoneticiMi() { try { await requireAdmin(); return true; } catch { return false; } }
+const kisalt = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : "");
+const yetkisiz = () => NextResponse.json({ error: "Yönetici girişi gerekiyor." }, { status: 401 });
+const hata = (error: unknown) => { console.error("fabrika", error); return NextResponse.json({ error: "Kayıt sunucusuna ulaşılamadı." }, { status: 500 }); };
+
+// Rakamlar herkese açık; kayıtlılar yalnızca yöneticiye döner.
+export async function GET() {
+  try {
+    await tablolar();
+    const sql = db(), yonetici = await yoneticiMi();
+    const ayar = await sql`select deger from fabrika_ayar where anahtar = 'veri'`;
+    const satirlar = yonetici ? await sql`select id, icerik, silindi from fabrika_kayit order by id desc limit 1000` : [];
+    return NextResponse.json({
+      yonetici, veri: ayar[0]?.deger ?? null,
+      kayitlar: satirlar.map(s => s.silindi ? { id: Number(s.id), silindi: true } : { ...(s.icerik as object), id: Number(s.id) })
+    });
+  } catch (error) { return hata(error); }
+}
+
+export async function PUT(request: Request) {
+  if (!(await yoneticiMi())) return yetkisiz();
+  try {
+    await tablolar();
+    const sql = db(), govde = await request.json();
+    if (govde?.veri && typeof govde.veri === "object") {
+      const veri = Object.fromEntries(["ekmek", "koli", "et", "aile", "gonullu", "kurulus", "koliFiyat"].map(k => [k, kisalt(govde.veri[k], 30)]));
+      await sql`insert into fabrika_ayar(anahtar, deger) values('veri', ${sql.json(veri)}) on conflict(anahtar) do update set deger = excluded.deger, guncellendi = now()`;
+      return NextResponse.json({ ok: true });
+    }
+    const k = govde?.kayit, id = Number(k?.id);
+    if (!Number.isSafeInteger(id) || id <= 0) return NextResponse.json({ error: "Geçersiz kayıt." }, { status: 400 });
+    const icerik = { baslik: kisalt(k.baslik, 300), tur: kisalt(k.tur, 200), metin: kisalt(k.metin, 30000), cekildi: k.cekildi === true };
+    await sql`insert into fabrika_kayit(id, icerik) values(${id}, ${sql.json(icerik)}) on conflict(id) do update set icerik = excluded.icerik, guncellendi = now()`;
+    return NextResponse.json({ ok: true });
+  } catch (error) { return hata(error); }
+}
+
+export async function DELETE(request: Request) {
+  if (!(await yoneticiMi())) return yetkisiz();
+  const id = Number(new URL(request.url).searchParams.get("id"));
+  if (!Number.isSafeInteger(id) || id <= 0) return NextResponse.json({ error: "Geçersiz kayıt." }, { status: 400 });
+  try { await tablolar(); await db()`update fabrika_kayit set silindi = true, guncellendi = now() where id = ${id}`; return NextResponse.json({ ok: true }); }
+  catch (error) { return hata(error); }
+}

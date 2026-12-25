@@ -7,9 +7,9 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Sohbet, dağıtım ve viral içerik üretim sistemi.",
     start_url: "/",
     display: "standalone",
-    background_color: "#101010",
-    theme_color: "#101010",
-    orientation: "portrait",
+    background_color: "#F2F4F7",
+    theme_color: "#F2F4F7",
+    lang: "tr",
     icons: [
       {
         src: "/icon.svg",

@@ -11,6 +11,7 @@ export default function LoginPage() {
       const response=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});
       const result=await response.json();
       if(!response.ok) throw new Error(result.error||"Giriş yapılamadı.");
+      if(new URLSearchParams(window.location.search).get("next")==="/"){window.location.replace("/");return;}
       router.replace("/dashboard"); router.refresh();
     } catch(e) { setMessage(e instanceof Error?e.message:"Giriş yapılamadı."); }
     finally { setBusy(false); }

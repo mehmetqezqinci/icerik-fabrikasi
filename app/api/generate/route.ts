@@ -1,10 +1,12 @@
 import OpenAI from "openai";
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/auth";
+import { db } from "@/lib/db";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-type Mode = "chat" | "dist" | "fun" | "viral" | "emanet" | "etkinlik" | "kombin" | "roportaj";
+type Mode = "chat" | "dist" | "fun" | "viral" | "emanet" | "etkinlik" | "kombin" | "roportaj" | "ramazan" | "trend";
 type Generated = {
   title: string; hook: string; concept: string; duration: string;
   timeline: string[]; script: string[]; shots: string[]; overlays: string[];
@@ -22,7 +24,9 @@ const stationNames: Record<Mode, string> = {
   emanet: "Emanet / Şeffaflık",
   etkinlik: "Etkinlik Fabrikası",
   kombin: "6 Günlük Kampanya Paketi",
-  roportaj: "Röportaj Fabrikası"
+  roportaj: "Röportaj Fabrikası",
+  ramazan: "Ramazan Fabrikası",
+  trend: "Trend Radarı"
 };
 
 const stationBriefs: Record<Mode, string> = {
@@ -33,7 +37,9 @@ const stationBriefs: Record<Mode, string> = {
   emanet: "Bağış ve destek yolculuğunu kayıt, teyit, planlama, temin ve teslim adımları üzerinden anlat. Gerçek olmayan tutar, belge, tarih veya sonuç uydurma; eksik doğrulama gereken yere [TEYİT GEREKİYOR] yaz.",
   etkinlik: "Uygulanabilir etkinlik fikri oluştur. Amaç, hedef kitle, hazırlık, izin/güvenlik, görev dağılımı, etkinlik akışı, çekim planı ve etkinlik sonrası ölçüm üret. Planlanan etkinliği gerçekleşmiş gibi sunma.",
   kombin: "Tek bir gerçek çalışma etrafında altı farklı gün için birbirini tekrar etmeyen içerik serisi tasarla. Duyuru, merak, hazırlık, insan hikâyesi/sohbet, saha ve sonuç aşamalarını birbirinden ayır. Doğrulanmamış tarih veya rakam ekleme.",
-  roportaj: "Katılımcı izinlerini gözeten doğal sokak/gönüllü/bağışçı röportajı tasarla. Farklı kişilerden gerçekten farklı cevaplar alınmasını sağlayacak açık uçlu sorular yaz; katılımcı cevaplarını önceden uydurma, örnek cevap gerekiyorsa örnek olduğunu belirt."
+  roportaj: "Katılımcı izinlerini gözeten doğal sokak/gönüllü/bağışçı röportajı tasarla. Farklı kişilerden gerçekten farklı cevaplar alınmasını sağlayacak açık uçlu sorular yaz; katılımcı cevaplarını önceden uydurma, örnek cevap gerekiyorsa örnek olduğunu belirt.",
+  ramazan: "Ramazan ve bayram için saygılı, sıcak, sahada çekilebilir bir içerik üret: koli, pide, iftar, otogar, hastane ve şoförlere kumanya, bayramlık. Dini hüküm verme; planlananı olmuş gibi anlatma.",
+  trend: "Güncel bir kısa video akımını web araştırmasıyla bul, nasıl işlediğini concept alanında bir cümleyle söyle ve derneğe uyarla. Lisanslı müzik şart olmasın."
 };
 
 const required = ["title","hook","concept","duration","timeline","script","shots","overlays","cta","caption","hashtags","music","note","metric","viralScore","trendInsights","trendSources"] as const;
@@ -102,6 +108,8 @@ export async function POST(request: NextRequest) {
     if (origin && host && new URL(origin).host !== host) {
       return NextResponse.json({ error: "Geçersiz istek kaynağı." }, { status: 403 });
     }
+    // Her üretim ücretli: yalnızca yönetici kullanabilir.
+    try { await requireAdmin(); } catch { return NextResponse.json({ error: "Yapay zekâ için yönetici girişi gerekiyor." }, { status: 401 }); }
     const apiKey = process.env.OPENAI_API_KEY;
     const model = process.env.OPENAI_GENERATION_MODEL || process.env.OPENAI_ANALYSIS_MODEL;
     if (!apiKey) return NextResponse.json({ error: "Yapay zekâ henüz etkinleştirilmedi. Vercel'e OPENAI_API_KEY eklenmeli." }, { status: 503 });
@@ -115,9 +123,18 @@ export async function POST(request: NextRequest) {
     const previousTitles = Array.isArray(body.previousTitles)
       ? body.previousTitles.filter((x: unknown) => typeof x === "string").slice(0, 12)
       : [];
-    const performanceRows = Array.isArray(body.performanceRows)
+    let performanceRows = Array.isArray(body.performanceRows)
       ? body.performanceRows.slice(0, 20)
       : [];
+    let facts: unknown = null;
+    try {
+      const sql = db();
+      if (!performanceRows.length) performanceRows = await sql`
+        select c.content_type, left(c.caption, 160) as caption, m.views, m.likes, m.comments, m.shares, m.saves
+        from content_items c join lateral (select * from content_metric_snapshots s where s.content_item_id = c.id order by s.captured_at desc limit 1) m on true
+        order by coalesce(m.shares, 0) + coalesce(m.comments, 0) desc limit 15`;
+    } catch (error) { console.error("performans verisi", error); }
+    try { facts = (await db()`select deger from fabrika_ayar where anahtar = 'veri'`)[0]?.deger ?? null; } catch { /* tablo henüz yok */ }
 
     const system = [
       "Sen Dilara Ceylan Yardım Derneği'nin kıdemli yaratıcı yönetmeni, senaryo yazarı ve sosyal medya stratejistisin.",
@@ -145,6 +162,8 @@ export async function POST(request: NextRequest) {
       userBrief: brief || null,
       avoidRepeatingTheseRecentTitles: previousTitles,
       optionalPerformanceContext: performanceRows,
+      verifiedFacts: facts,
+      onCamera: "Kamera önünde iki kişi var: Mehmet (sosyal medya, şoför, dağıtım) ve dernek başkanı. Mehmet başkana 'Hacı Abi' der, abi kardeş gibi samimiler. Replikleri 'Mehmet: ...' ve 'Hacı Abi: ...' biçiminde yaz. Başkanın yaşanmış cevabını uydurma.",
       instructions: [
         "Her alanı bu üretime özel doldur; genel geçer placeholder kullanma.",
         "Süre ve sahne zamanları birbiriyle tutarlı olsun.",
