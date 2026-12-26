@@ -191,146 +191,168 @@ const PERFORMANS = [
   {ad:"Çocuklarla yemek",izlenme:56000,yorum:6,begeni:127}
 ];
 
+/* ===== SOHBET BANKASI — kural: her soru derneğin işinden çıkar. Yemek, şehir, çocukluk, huy sorusu yok. ===== */
 const SOHBET = {
 omubumu: {
- tur:"O mu bu mu", hook:["Hacı Abi'ye zor sorular sordum 👇","Tek kural: düşünmek yok, seç 👇","Son soruda sustu kaldı 👇","Hacı Abi bu sorulardan kaçamadı 👇"],
- cta:"Sen hangisini seçerdin? Son soruyu yoruma yaz 👇",
+ tur:"O mu bu mu", hook:["Her şeye yetişemiyoruz. Hacı Abi seçmek zorunda kaldı 👇"],
+ cta:"Sen olsan hangisini seçerdin? Son soruyu yoruma yaz 👇",
  paketler:{
- "Dağıtım ikilemleri":"Ekmek mi, erzak mı?|Erzak mı, et mi?|Et mi, soba mı?|Soba mı, battaniye mi?|Battaniye mi, bayramlık mı?|Bir aileye bir yıl mı, on iki aileye birer ay mı?",
- "Çocuk özel":"Dondurma mı, çikolata mı?|Oyuncak mı, bayramlık mı?|Sinema mı, lunapark mı?|Lokanta mı, piknik mi?|Çocuk giydirmek mi, oyuncak vermek mi?|Bir çocuğu güldürmek mi, doyurmak mı?",
- "Kış":"Soba kurmak mı, odun taşımak mı?|Mont mu, bot mu?|Sıcak çorba mı, sıcak ekmek mi?|Yağmurda dağıtım mı, soğukta dağıtım mı?|Battaniye mi, halı mı?|Son sobayı bebekli eve mi, yaşlı çifte mi?",
- "Yaz":"Dondurma mı, karpuz mu?|Sabah serinliğinde mi, akşamüstü mü dağıtım?|Vantilatör mü, buzdolabı mı?|Soğuk su mu, ayran mı?|Deniz mi, havuz mu çocuklarla?|Klimasız arabada dağıtım mı, yaya dağıtım mı?",
- "Ramazan":"İftar mı, sahur mu?|Erzak kolisi mi, sıcak yemek mi?|Pide kuyruğu mu, koli taşımak mı?|Güllaç mı, baklava mı?|İftara beş dakika kala dağıtım mı, sahurda dağıtım mı?|Kalabalık iftar sofrası mı, bir aileyle iftar mı?",
- "Bayram":"Bayramlık mı, bayram harçlığı mı?|Bayram şekeri mi, çikolata mı?|El öpmek mi, el öptürmek mi?|Bayram sabahı uyku mu, dağıtım mı?|Ayakkabı mı, elbise mi?|Bayramı evinde mi, ailelerin yanında mı?",
- "Okul":"Çanta mı, ayakkabı mı?|Defter mi, kitap mı?|Okulun ilk günü mü, karne günü mü?|Matematik mi, beden mi?|Beslenme çantası mı, kantin harçlığı mı?|Bir çocuğa bir yıllık kırtasiye mi, on çocuğa birer çanta mı?",
- "Ev eşyası":"Buzdolabı mı, çamaşır makinesi mi?|Yatak mı, koltuk mu?|Ocak mı, soba mı?|Üçüncü kata koltuk mu, beşinci kata çamaşır makinesi mi?|Yeni eşya bir tane mi, ikinci el üç tane mi?|Evin en acil ihtiyacı: yatak mı, buzdolabı mı?",
- "Şoförün derdi":"Dar sokak mı, trafik mi?|Park yeri aramak mı, beş kat merdiven mi?|Yanlış adres mi, kapanan telefon mu?|Radyo mu, sessizlik mi?|Yokuşta kalkış mı, geri geri çıkmaz sokak mı?|Direksiyon mu, koli mi?",
- "Hacı Abi vs Mehmet":"Çay mı, kahve mi?|Erken gelmek mi, geç kalmak mı?|Kamera önü mü, kamera arkası mı?|Telefonla konuşmak mı, yüz yüze mi?|Mehmet'in şoförlüğü mü, taksi mi?|Mehmet'in videoları mı, Mehmet'in koli taşıması mı?",
- "Mersin":"Tantuni mi, ciğer mi?|Cezerye mi, künefe mi?|Sahil mi, yayla mı?|Yaz nemi mi, kış yağmuru mu?|Şalgam acılı mı, acısız mı?|Mersin'de tek öğün: tantuni mi, balık mı?",
- "Sofra":"Bulgur mu, pirinç mi?|Fasulye mi, nohut mu?|Makarna mı, şehriye çorbası mı?|Helva mı, zeytin mi?|Çay şekerli mi, şekersiz mi?|Kolide tek ürün kalsa: un mu, yağ mı?",
- "Mahcup eden sorular":"Vermek mi zor, istemek mi?|Teşekkür duymak mı, dua duymak mı?|Ağlayan anne mi, sevinen çocuk mu daha çok dokunur?|Anlatmak mı, susmak mı?|Yetişmek mi, yetiştirememek mi akılda kalır?|Bir kere büyük yardım mı, her hafta küçük yardım mı?",
- "Bağışçı ikilemi":"Nakit mi, gıda mı?|İsimli bağış mı, isimsiz mi?|Her ay az mı, yılda bir çok mu?|Kendin götürmek mi, emanet etmek mi?|Koli parası mı, ekmek parası mı?|Bir çocuğa sevinç mi, bir eve huzur mu?",
- "Eski mi yeni mi":"Mahalle bakkalı mı, market mi?|Mektup mu, mesaj mı?|Eski bayramlar mı, şimdiki bayramlar mı?|Sokakta oyun mu, telefonda oyun mu?|Komşu kapısı mı, apartman grubu mu?|Eski komşuluk mu, yeni ev mi?",
- "İmkânsız seçim":"Bir gün boyunca hiç konuşmamak mı, hiç oturmamak mı?|Yüz koli taşımak mı, yüz telefon açmak mı?|Hep yağmur mu, hep sıcak mı?|Çaysız bir hafta mı, telefonsuz bir hafta mı?|Bir gün Mehmet olmak mı, bir gün araba olmak mı?|Hayat boyu ekmek mi, hayat boyu pilav mı?",
- "Süper güç":"Uçmak mı, görünmez olmak mı?|Hiç yorulmamak mı, hiç uyumamak mı?|Işınlanan koli mi, bitmeyen koli mi?|Bütün adresleri bilmek mi, trafiği durdurmak mı?|Geçmişe gitmek mi, geleceği görmek mi?|Herkesi doyurmak mı, herkesi ısıtmak mı?",
- "Etkinlik seçimi":"Uçurtma mı, halı saha mı?|Kukla mı, palyaço mu?|Tiyatro mu, sinema mı?|Fidan dikmek mi, duvar boyamak mı?|Yüz çocukla piknik mi, on çocukla lokanta mı?|Bu ay tek etkinlik hakkın var: spor mu, sinema mı?",
- "Kapıda":"Zil mi, kapıyı tıklatmak mı?|Kapıda bırakmak mı, elden vermek mi?|Çay teklifini kabul mü, teşekkür edip gitmek mi?|Çocuk mu açsın kapıyı, teyze mi?|Uzun sohbet mi, kısa selam mı?|Bir dua mı, bir gülümseme mi?",
- "Gönüllü seçimi":"Güçlü gönüllü mü, güler yüzlü gönüllü mü?|Erken gelen mi, geç çıkan mı?|Çok konuşan mı, hiç konuşmayan mı?|Beş yeni gönüllü mü, bir minibüs mü?|Tecrübe mi, heves mi?|Her hafta bir saat mi, ayda bir gün mü?",
- "Sosyal medya":"Beğeni mi, yorum mu?|Kaydetmek mi, paylaşmak mı?|Komik video mu, duygusal video mu?|Dans mı, röportaj mı?|100 bin izlenme mi, 100 yeni bağışçı mı?|Bir milyon takipçi mi, bir gönüllü daha mı?",
- "Sabahçı akşamcı":"Sabah 6 mı, gece 12 mi?|Kahvaltı mı, akşam yemeği mi?|Hafta içi mi, hafta sonu mu dağıtım?|Alarm mı, Hacı Abi'nin telefonu mu?|Beş dakika daha uyku mu, sıcak çay mı?|Tatil mi, dağıtım mı?",
- "Bir lira oyunu":"10 ekmek mi, 1 kilo et mi?|Bir koli mi, bir bayramlık mı?|Bir soba mı, bir buzdolabı mı?|Çocuğa hediye mi, anneye mutfak alışverişi mi?|Kirayı ödemek mi, faturayı ödemek mi?|Son paranla ekmek mi, ilaç mı?",
- "İyilik karnesi":"Görünmeden iyilik mi, görünerek örnek olmak mı?|Komşuna mı, yabancıya mı?|Zaman vermek mi, para vermek mi?|Söz vermek mi, sürpriz yapmak mı?|Bugün küçük mü, yarın büyük mü?|İyiliği anlatmak mı, saklamak mı?",
- "Takipçi soruyor":"(Takipçiden gelen 1. ikilem)|(Takipçiden gelen 2. ikilem)|(Takipçiden gelen 3. ikilem)|(Takipçiden gelen 4. ikilem)|(Takipçiden gelen 5. ikilem)|(En çok beğeni alan yorumdaki ikilem)"
+ "Son soba":"Bir eve soba mı, iki eve battaniye mi?|Önce soba mı, önce rüzgâr alan pencerenin tamiri mi?|Sobayı bu akşam kurmak mı, odunuyla birlikte yarın götürmek mi?|Yeni doğan bebekli eve mi, yalnız yaşayan yaşlıya mı?|Gece arandık: hemen çıkmak mı, sabahı beklemek mi?|Son soba kime: ilk arayana mı, en çok üşüyene mi?",
+ "Sıra kimde?":"Yetim çocuğu olan ev mi, ağır hastası olan ev mi?|Her ay aynı aileler mi, her ay yeni aileler mi?|10 aileye tam destek mi, 30 aileye yarım destek mi?|Kendi isteyen mi, isteyemeyip komşusunun haber verdiği mi?|Listedeki sıra mı, bugün gelen acil telefon mu?|Tek koli, iki kapı: ikiye bölmek mi, birini yarına bırakmak mı?",
+ "Koliye ne koyalım?":"15 çeşitten az az mı, 5 çeşitten bol bol mu?|Bir ürün daha ekleyebilsek: et mi, süt mü?|Çocuklu evin kolisine çikolata mı, fazladan makarna mı?|Hazır koli mi, ailenin kendi seçtiği alışveriş mi?|Koliyi eve bırakmak mı, birlikte açıp yerleştirmek mi?|Para yetmedi: kolinin içini azaltmak mı, koli sayısını azaltmak mı?",
+ "Ekmek günü":"Her hafta ekmek mi, ayda bir dolu koli mi?|Sabah sıcak ekmek mi, akşam sofrasına yetişen ekmek mi?|Kapıya asmak mı, elden vermek mi?|Aynı eve her hafta mı, her hafta başka eve mi?|Ekmek bağışlamak mı, ekmek parası göndermek mi?|Ekmek bitti, iki kapı kaldı: fırına dönmek mi, koliden vermek mi?",
+ "Ev mi, tadilat mı?":"Önce çatı mı, önce banyo mu?|Çocuğun odası mı ilk bitsin, mutfak mı?|Eski eşyayı onarmak mı, yenisini almak mı?|Aile tadilatı görsün mü, bitince sürpriz mi olsun?|Anahtar teslimini çekmek mi, telefonu cebe koymak mı?|Bir aileye yeni ev mi, dört evin tadilatı mı?",
+ "Çocuklar için":"Bayramlığı biz mi seçelim, çocuk mu seçsin?|Çocuğa oyuncak mı, annesine mutfak alışverişi mi?|Çocukları lokantaya götürmek mi, sinemaya mı?|Karne hediyesi herkese aynı mı, her çocuğa istediği mi?|100 çocuğa küçük hediye mi, 10 çocuğa en çok istediği mi?|Çocuk bisiklet istedi, bütçe yok: söz vermek mi, dürüstçe 'şimdi olmaz' demek mi?",
+ "Okul zamanı":"Dolu çanta mı, yeni ayakkabı mı?|Okul açılmadan mı verelim, eksikler belli olunca mı?|Çantayı eve götürmek mi, çocuğu kırtasiyeye götürmek mi?|Okul kıyafeti mi, kışlık mont mu?|On çocuğa çanta mı, bir çocuğa bir yıllık servis mi?|Öğretmen haber verdi: çocuğa belli etmeden mi, ailesiyle konuşarak mı?",
+ "Ramazan":"Koliyi ilk gün mü, bir hafta önceden mi verelim?|500 kişilik iftar mı, evlere götürülen 100 sofra mı?|Otogarda yolcuya iftar mı, hastanede refakatçiye mi?|Yoldaki şoföre kumanya mı, evdeki aileye sahurluk mu?|Arefe gecesi yetiştirmek mi, bayram sabahı kapıyı çalmak mı?|Ramazan'da çok, kalan aylarda az mı; her ay eşit mi?",
+ "Et dağıtımı":"Az ama her hafta mı, çok ama yılda bir mi?|Çiğ et mi, pişmiş yemek mi?|Çocuklu eve kıyma mı, kuşbaşı mı?|Mahalle mahalle mi, liste sırasıyla mı?|Buzdolabı olmayan eve: az az et mi, önce buzdolabı mı?|Et yetmedi: payları küçültmek mi, tavukla tamamlamak mı?",
+ "Bağışçı ikilemi":"Nakit bağış mı, hazır koli mi?|İsimli mi, isimsiz mi?|Bağışçı hazırlığa gelsin mi, evinden takip mi etsin?|'Nereye lazımsa' mı, 'sadece soba alın' mı?|Her ay bir koli mi, yılda bir kere on iki koli mi?|Bir aileyi bir yıl desteklemek mi, on iki aileyi birer ay mı?",
+ "Kamera mı, mahremiyet mi?":"Teslimatı çekmek mi, hiç çekmemek mi?|Yüz yerine elleri göstermek mi, sadece sesi vermek mi?|Teşekkür videosu mu, alındı belgesi mi daha çok güven verir?|100 bin izlenme mi, 100 düzenli bağışçı mı?|İyiliği göstermek mi, gizlemek mi?|Çok izlenecek ama aileyi üzecek görüntü mü, az izlenen saygılı video mu?",
+ "Gönüllüler":"Her hafta bir saat gelen mi, ayda bir tam gün gelen mi?|Arabası olan mı, kolu kuvvetli olan mı?|Koli hazırlamak mı, kapıya götürmek mi?|Kapıya yeni gönüllü mü gitsin, tanıdık yüz mü?|İlk gün ne öğretelim: koli dizmeyi mi, kapıda konuşmayı mı?|[[gonullu]] düzenli gönüllü mü, bir günlüğüne gelen 100 kişi mi?",
+ "Kapıda":"Önceden arayıp gitmek mi, habersiz gitmek mi?|Komşular görmesin diye akşam mı, gündüz mü?|Eşyayı içeri taşımak mı, kapıda bırakıp mahcup etmemek mi?|Kapıyı çocuk açtı: ona vermek mi, annesini beklemek mi?|Evde kimse yok: komşuya emanet mi, geri götürmek mi?|Çay teklif ettiler, üç kapı daha var: oturmak mı, gitmek mi?",
+ "Kasada son para":"Elektrik faturası mı, mutfak alışverişi mi?|İlaç mı, erzak mı?|Bir soba mı, beş battaniye mi?|Arabanın bakımı mı, on koli mi?|Son [[koliFiyat]] lira: bir erzak kolisi mi, bir çocuğun montu mu?|Kasa boş, telefon çaldı: 'bekleyin' demek mi, borca girmek mi?",
+ "Boş ev":"İlk yatak mı, ilk buzdolabı mı?|Çocuk yatağı mı, yemek masası mı?|Halı mı, perde mi?|Bir sıfır çamaşır makinesi mi, üç ikinci el eşya mı?|Eşyayı biz mi seçelim, aile mi?|Bozuk ama tamir olur: onarıp vermek mi, hiç vermemek mi?",
+ "Tekerlekli sandalye":"Bir akülü sandalye mi, birkaç tekerlekli sandalye mi?|Yeni sandalye mi, evin girişine rampa mı?|Hastaya sandalye mi, ona bakan kişiye destek mi?|Kargoyla göndermek mi, elden teslim edip kullanmayı göstermek mi?|İkinci el hemen mi, sıfırı bir ay sonra mı?|Bağışçı çıkana kadar beklemek mi, borçlanıp almak mı?",
+ "Yazın ihtiyaç":"Bir klima mı, üç vantilatör mü?|Buzdolabı mı, vantilatör mü?|Mahallede dondurma günü mü, çocukları denize götürmek mi?|Öğle sıcağında çok kapı mı, akşam serininde az kapı mı?|Okul kapalı: çocuklara yemek desteği mi, oyun günü mü?|Yazdan soba toplamak mı, parayı bugünün ihtiyacına harcamak mı?",
+ "Bayramlık":"Bir hafta önce mi, arefe günü mü verelim?|Mağazaya götürmek mi, eve paket getirmek mi?|Ayakkabı mı, elbise mi: bütçe birine yetiyor?|Harçlık mı, hediye mi?|Bayram kolisi mi, bayram ziyareti mi?|İki kardeş var: birine tam takım mı, ikisine birer parça mı?",
+ "Sürpriz doğum günü":"Evinde sürpriz mi, dernekte kalabalık kutlama mı?|Annesi bilsin mi, bilmesin mi?|Hediye mi, birlikte geçirilen bir saat mi?|Mumu üflerken çekmek mi, telefonu cebe koymak mı?|Bir çocuğa özel mi, o ay doğan bütün çocuklara mı?|100 çocuğa birer dilim mi, bir çocuğa kendi adının yazdığı pasta mı?",
+ "Az mı, çok mu?":"10 lira veren yüz kişi mi, 1000 lira veren bir kişi mi?|Para vermek mi, bir saatini vermek mi?|'Az ama ben de varım' mı, 'çok olunca veririm' mi?|Bağışçıya teşekkür mesajı mı, yerine ulaştığının kaydı mı?|Çocuk kumbarasını getirdi: almak mı, 'sende kalsın' demek mi?|Bu videoyu izleyen ilk ne yapsın: paylaşsın mı, bağış mı yapsın?",
+ "Yoldayız":"Önce en uzak kapı mı, en yakın kapı mı?|Dolu arabayla dar sokağa girmek mi, koliyi yürüyerek taşımak mı?|Adresi bulamadık: aileyi aramak mı, dönüp sonra gelmek mi?|Beşinci kat, asansör yok: tek seferde mi, iki seferde mi?|Araba bozuldu, on kapı var: başka araba bulmak mı, ertelemek mi?|Saat geç oldu, son bir kapı kaldı: gitmek mi, sabaha bırakmak mı?",
+ "Yetişemediğimiz gün":"'Yetişemedik' demek mi, sessiz kalmak mı?|Az verip herkese gitmek mi, bazılarına tam gitmek mi?|Başka bir derneğe yönlendirmek mi, sıraya almak mı?|Koli yanlış eve gitti: geri istemek mi, orada bırakmak mı?|Durumu düzelen aile: hemen çıkarmak mı, bir ay daha mı?|Yetişemediğimizi videoda söylemek mi, kendimize saklamak mı?",
+ "Çocuk etkinliği":"40 çocuğu yemeğe mi, 10 çocuğu bütün gün gezmeye mi?|Mahallelerinde mi, hiç gitmedikleri bir yerde mi?|Anneler de gelsin mi, çocuklara özel mi kalsın?|Tiyatroyu mahalleye getirmek mi, çocukları tiyatroya götürmek mi?|Yağmur başladı: iptal mi, kapalı yer aramak mı?|Tek etkinliğe bütçe var: karne günü mü, bayram şenliği mi?",
+ "Takipçi soruyor":"(Yorumlardan seç: derneğin işiyle ilgili 1. ikilem)|(2. ikilem)|(3. ikilem)|(4. ikilem)|(5. ikilem)|(En çok beğeni alan yorumdaki ikilem)"
  }},
 pasaparola: {
- tur:"Pasaparola", hook:["Hacı Abi pasaparolada kaç bilecek? 👇","Sen kaçını bileceksin? Sonda söyle 👇","Süre başladı, Hacı Abi ter döküyor 👇"],
+ tur:"Pasaparola", hook:["Bizim derneği ne kadar tanıyorsun? 👇","Bu soruların hepsi dernekten. Kaçını bilirsin? 👇","Hacı Abi kendi derneğinin sorularını bilebilecek mi? 👇"],
  cta:"Kaç tane bildin? Yoruma yaz 👇",
  paketler:{
- "Mutfak":"B — Kolinin olmazsa olmazı, pilavı da yapılır (Bulgur)|Ç — Hacı Abi'nin yakıtı (Çay)|F — Pilavın en yakın arkadaşı, kurusu makbul (Fasulye)|H — İrmikten de olur, undan da, tahinden de (Helva)|M — Haşlanır, süzülür, çocuklar bayılır (Makarna)|S — Yemeğe rengini veren kırmızı (Salça)|Z — Kahvaltının yeşili, siyahı (Zeytin)",
- "Kış":"A — Soğuğun en keskin hali (Ayaz)|B — Üstüne çekersin, içine gömülürsün (Battaniye)|E — Parmaklar üşümesin diye (Eldiven)|K — Beyaz yağar (Kar)|M — Kışın üstümüzden çıkmaz (Mont)|O — Sobanın yemeği (Odun)|S — Evin ortasında, herkes etrafında (Soba)",
- "İyilik":"B — Karşılık beklemeden verilen (Bağış)|D — Eller açılır, dilden dökülür (Dua)|E — Sahibine ulaştırılması gereken (Emanet)|G — Maaşsız çalışan, karşılığı gönülde (Gönüllü)|K — Yan dairedeki insan (Komşu)|P — Azaldıkça çoğalan eylem (Paylaşmak)|S — Küçücük bir hayır, gülümsemek bile (Sadaka)",
- "Ramazan":"D — Sahurda sokakları uyandıran (Davul)|E — İftarda beklenen ses (Ezan)|F — Bayram gelmeden verilir (Fitre)|H — Orucu açan küçük meyve (Hurma)|İ — Günün en güzel sofrası (İftar)|M — Minareler arasında ışıklı yazı (Mahya)|P — Ramazan'da kuyruğu olur (Pide)|S — Gecenin yemeği (Sahur)",
- "Mersin":"C — Havuçtan yapılan meşhur tatlımız (Cezerye)|K — Denizin ortasında, kız adıyla anılan yapı (Kızkalesi)|L — Ağaçta sarı sarı, Mersin'in simgelerinden (Limon)|M — Yaşadığımız şehir (Mersin)|N — Yazın bırakmaz peşimizi, havadaki su (Nem)|T — Lavaşa sarılır, ayakta yenir (Tantuni)|T — Eshab-ı Kehf'in olduğu ilçe (Tarsus)",
- "Okul":"A — Okumanın ilk adımı, 29 harf (Alfabe)|Ç — Sırtta taşınır, içinde gelecek var (Çanta)|D — İçine yazılır (Defter)|K — Dönem sonunda heyecanla beklenir (Karne)|Ö — Sınıfın büyüğü (Öğretmen)|S — Kalemin hatasını affeder (Silgi)|T — Ders arası mutluluk (Teneffüs)",
- "Çocukluk":"B — İki tekerlekli ilk özgürlüğümüz (Bisiklet)|D — Yazın külahta erir (Dondurma)|İ — Dönerken üstünden atlanır (İp)|M — Toprakta yuvarlanır, cepte şıkırdar (Misket)|S — Saklanırsın, biri arar (Saklambaç)|T — Kendi etrafında döner durur (Topaç)|U — İpin ucunda, gökyüzünde (Uçurtma)",
- "Dağıtım günü":"A — Navigasyonun bulamadığı şey (Adres)|E — Haftada en az [[ekmek]] tane, fırından bize (Ekmek)|K — Kutu ama içi bereket (Koli)|M — Asansör yoksa düşmanımız (Merdiven)|Ş — Direksiyondaki kişi, yani ben (Şoför)|T — Kapıda duyduğumuz en güzel kelime (Teşekkür)|Z — Çalarız, bekleriz (Zil)"
+ "Bizim koli":"B — Kolide hep var, pilavı da olur köftesi de (Bulgur)|Ç — Kolinin en hafifi, sofrada en son içilen (Çay)|F — Kolide nohudun yanında durur, akşamdan ıslatılır (Fasulye)|H — Kolinin tatlısı (Helva)|M — Çocuklar kolide ilk onu arar (Makarna)|S — Kolinin kırmızısı, yemeğe rengini verir (Salça)|Z — Kolinin kahvaltılığı, siyahı da var yeşili de (Zeytin)",
+ "Dağıtım günü":"A — Navigasyonun bulamadığı, bizim bulduğumuz şey (Adres)|E — Haftada en az [[ekmek]] tane götürüyoruz (Ekmek)|K — Kutudur ama içinden bir ailenin mutfağı çıkar (Koli)|L — Hangi kapıya gideceğimizi yazan kâğıt (Liste)|M — Asansör yoksa karşımıza çıkar (Merdiven)|Y — Gönüllüyü uzaktan tanıtır, bizde rengi sarı (Yelek)|Z — Kapıya varınca basarız, sonra bekleriz (Zil)",
+ "Kış yardımı":"B — Soba gelene kadar ilk götürdüğümüz (Battaniye)|D — Sobalı her evde olmalı, gazı haber verir (Dedektör)|H — Soğuk zemine serdiğimiz (Halı)|K — Soğuk, kar, yağmur: en çok arandığımız mevsim (Kış)|M — Çocuğun okula giderken üstünde olmalı (Mont)|O — Sobayla birlikte götürmezsek iş yarım kalır (Odun)|S — Kurulunca bütün aile etrafına toplanır (Soba)",
+ "Dernek sözlüğü":"A — Her bağışa verdiğimiz belge (Alındı)|B — Azı da olur, isimsizi de (Bağış)|E — Bağışçının bize bıraktığı, yerine ulaştırmamız gereken (Emanet)|G — Maaşı yok, karşılığı duada (Gönüllü)|M — Çocukların yüzünü bu yüzden göstermiyoruz (Mahremiyet)|T — Ev verdiğimiz ailenin adına çıkan belge (Tapu)|U — Sloganımızın ilk kelimesi: ... Adresi (Umudun)",
+ "Çocuk günü":"B — Arefeden önce yetişmesi gereken kıyafet (Bayramlık)|D — Yazın mahalleye götürdük, erimeden yetişti (Dondurma)|H — Paketi açılınca bütün oda susar (Hediye)|K — Yıl sonunda getirene hediye verdiğimiz kâğıt (Karne)|O — Her çocuğun elinde bir tane olsun istediğimiz (Oyuncak)|P — Doğum gününde sürpriz götürdüğümüz (Pasta)|Y — Çocukları toplu götürdüğümüz etkinlik, sofrada biter (Yemek)",
+ "Ramazan bizde":"F — Bayram gelmeden ihtiyaç sahibine ulaşmalı (Fitre)|H — İftar paketinin ilk lokması (Hurma)|İ — 500 kişiyle aynı anda açtığımız (İftar)|K — Yoldaki şoför için hazırlanan paket (Kumanya)|P — Ramazan'da ekmeğin yerine dağıttığımız (Pide)|S — Gecenin yemeği, kolisi önceden gitmeli (Sahur)|Z — Malın kırkta biri, sahibine ulaştırırız (Zekât)",
+ "Boş ev":"A — Tapuyla birlikte verdiğimiz, kapıyı açan (Anahtar)|B — Mutfağın en ağırı, yazın en acili (Buzdolabı)|Ç — Taşıması en zor beyaz eşya, annenin yükünü alır (Çamaşır makinesi)|H — Serince oda eve benzer (Halı)|O — Yanınca o evde ilk yemek pişer (Ocak)|P — Takılınca dışarıdan içerisi görünmez (Perde)|Y — Çocuğun kendine ait ilk eşyası (Yatak)",
+ "Okul desteği":"A — Kışa girerken en çok sorduğumuz numara (Ayakkabı)|Ç — İçini dolu verdiğimiz (Çanta)|D — Çantanın içinden çıkar, dersler ona yazılır (Defter)|F — Okulun istediği, bayramlıktan ayrı aldığımız kıyafet (Forma)|K — Kutusuyla birlikte verdiğimiz, ucu açılır (Kalem)|Ö — Kimin ihtiyacı olduğunu ilk fark eden (Öğretmen)|S — Evi okula uzak çocuğun ihtiyacı (Servis)"
  }},
 ay: {
  tur:"Ay muhasebesi", hook:["Bu ay ne yaptık? Hesap veriyoruz 👇","Hacı Abi defteri açtı 👇","Söz vermiştik. Bakalım tuttuk mu? 👇"],
  cta:"Önümüzdeki ay önce ne yapalım? Yoruma yaz 👇",
  paketler:{
- "Ocak":"Soba ve battaniye tarafında durum ne?|Şubatta kışa devam mı, yoksa Ramazan hazırlığı mı?",
- "Şubat":"Kışın en zor haftası hangisiydi?|Ramazan için koliler ne durumda? (2027'de Ramazan şubatta başlıyor)",
- "Mart":"Ramazan nasıl geçti?|Bayramlıkta kaç çocuğu giydirdik?",
- "Nisan":"Bayramdan aklında ne kaldı?|23 Nisan'da çocuklarla ne yapıyoruz?",
+ "Ocak":"Kaç eve soba kurduk?|Şubatta kışa devam mı, Ramazan hazırlığı mı?",
+ "Şubat":"Kışın en zor haftası hangisiydi?|Ramazan kolileri ne durumda?",
+ "Mart":"Ramazan'da kaç sofraya ulaştık?|Kaç çocuğu bayramlıkla giydirdik?",
+ "Nisan":"Bayramda kaç kapıyı çaldık?|23 Nisan'da çocuklarla ne yapıyoruz?",
  "Mayıs":"Bu ay çocuklarla ne yaptık?|Kurban etlerini nasıl ulaştıracağız?",
- "Haziran":"Karne alan çocuklara ne yaptık?|Dondurma sezonu açılıyor mu?",
- "Temmuz":"Bu sıcakta dağıtım nasıl geçti?|Ağustosta çocukları nereye götürelim?",
- "Ağustos":"Yazın en güzel günü hangisiydi?|Okul çantaları için hazırlık ne durumda?",
- "Eylül":"Kaç çocuk çantasıyla okula başladı?|Kış gelmeden evlerde ne eksik?",
- "Ekim":"Okuldan sonra en çok ne istendi?|Soba listesi oluşmaya başladı mı?",
- "Kasım":"Havalar soğudu, evlerde durum ne?|Aralıkta soba mı önce, battaniye mi?",
- "Aralık":"Bu yıl seni en çok ne etkiledi?|Yeni yılda ilk sözümüz ne olsun?"
+ "Haziran":"Karne alan çocuklara ne verdik?|Yazın en çok ne isteniyor?",
+ "Temmuz":"Bu sıcakta dağıtımı nasıl yetiştirdik?|Ağustosta çocukları nereye götürelim?",
+ "Ağustos":"Bu yaz kaç eve eşya götürdük?|Okul çantaları için hazırlık ne durumda?",
+ "Eylül":"Kaç çocuk dolu çantayla okula başladı?|Kış gelmeden evlerde ne eksik?",
+ "Ekim":"Okullar açıldı, aileler en çok ne istedi?|Soba listesinde kaç ev var?",
+ "Kasım":"Havalar soğudu, telefonda en çok ne isteniyor?|Aralıkta soba mı önce, battaniye mi?",
+ "Aralık":"Bu yıl seni en çok hangi teslimat etkiledi?|Yeni yılda ilk sözümüz ne olsun?"
  }},
 hizli: {
- tur:"Hacı Abi'ye hızlı sorular", hook:["Hacı Abi'ye 6 soru, 30 saniye 👇","Bunları ilk defa sordum 👇","Kaçış yok Hacı Abi 👇"],
- cta:"Hacı Abi'ye sen ne sorardın? Yaz, bir sonraki videoda soralım 👇",
+ tur:"Hacı Abi'ye hızlı sorular", hook:["Derneğin başkanına 6 soru 👇"],
+ cta:"Dernek hakkında sen ne sorardın? Yaz, bir sonraki videoda soralım 👇",
  paketler:{
- "Başlangıç":"Bu dernek nasıl başladı?|İlk dağıtımda ne verdik?|İlk gün kaç kişiydik?|O gün bugünleri hayal ettin mi?|Vazgeçmeyi düşündüğün oldu mu?|Bir kelimeyle: neden devam?",
- "En'ler":"En uzun gün hangisiydi?|En zor merdiven kaç kattı?|En çok güldüğün an?|En çok sustuğun an?|En sevdiğin dağıtım?|En çok neyi yetiştiremiyoruz?",
- "Bilinmeyenler":"Sabah ilk ne yaparsın?|Telefonunda kaç cevapsız arama var?|Günde kaç bardak çay?|En sevdiğin yemek?|Uykunu ne kaçırır?|Kimsenin bilmediği bir huyun?",
- "Mehmet hakkında":"Mehmet'i bir kelimeyle anlat.|En çok neyine kızıyorsun?|Arabayı nasıl kullanıyor, dürüst ol?|Kamera mı daha çok elinde, koli mi?|Bensiz bir gün nasıl geçer?|Bana ilk izin günüm ne zaman?",
- "Çocuklar":"Çocuklar sana ne diye sesleniyor?|Bir çocuktan duyduğun en güzel söz?|Hangi hediyeye en çok sevindiler?|Sen çocukken ne isterdin?|Çocuklara en çok ne yakışıyor?|Çocuklarla bir sonraki planımız ne?",
- "Ekmek":"Haftada kaç ekmek dağıtıyoruz?|Ekmeği kaçta alıyoruz?|İlk hangi sokağa gidiyoruz?|Ekmek yetmeyince ne yapıyorsun?|Bir ekmek sence ne demek?|Bir gün ekmek dağıtmaya gerek kalmasa ne yaparsın?",
- "Koli":"Bir kolide kaç çeşit var?|En ağır ürün ne?|Bir koli kaç lira?|İçine bir şey daha koysan ne olurdu?|En hızlı kaç dakikada koli hazırlarsın?|En çok hangi ürünü soruyorlar?",
- "Soba":"Bir evde soba kurmak ne kadar sürüyor?|İlk ateş yanınca ne oluyor?|En çok hangi ay soba istiyorlar?|Kuruluma kim gidiyor?|En dikkat edilmesi gereken şey ne?|Soba kurulan evden çıkarken ne hissediyorsun?",
- "Hayaller":"Dernek için en büyük hayalin?|Elinde bir minibüs dolusu imkân olsa?|Bir gün Türkiye'ye seslensen ne derdin?|On yıl sonra neredeyiz?|Bir binamız olsa içine ilk ne koyardın?|Bugün gerçekleşse en çok sevineceğin şey?",
- "Gönüllüler":"Kaç gönüllümüz var?|Yeni gelene ilk ne öğretirsin?|Bir gönüllüde en çok neye bakarsın?|Vakti olmayan nasıl destek olur?|En çok hangi işe insan lazım?|Gönüllülere buradan ne söylersin?",
- "İlkler":"Çaldığın ilk kapıyı hatırlıyor musun?|İlk aldığın dua?|İlk bağışçımız?|İlk soba?|İlk çocuk etkinliği?|İlk 'iyi ki' dediğin an?",
- "Kısa cevap":"Çay?|Dağıtım?|Mehmet?|Ekmek?|Çocuk?|Dernek?"
+ "Nasıl başladı?":"Bu dernek nasıl başladı?|İlk gün kaç kişiydik?|İlk yardımı kime götürdük? (İsim verme)|İlk parayı nereden bulduk?|'Olmaz bu iş' diyen oldu mu?|O gün vazgeçseydik bugün ne eksik olurdu?",
+ "Bağışın nereye gidiyor?":"Bağış gelince ilk ne yapıyoruz?|Alındı belgesi neden önemli?|Alışverişi kim yapıyor?|Bir koliye kaç lira harcıyoruz?|Yardım verdiğimiz aileye de belge veriyor muyuz?|Bağışçı hesabını sorsa ne gösteririz?",
+ "Listeye nasıl giriliyor?":"İhtiyacı olanı nasıl buluyoruz?|Eve gidip bakıyor muyuz?|İlk neye bakıyorsun?|Kimler önce geliyor?|İstemeye çekineni nasıl fark ediyoruz?|Listeden çıkan aile oluyor mu?",
+ "Ekmek":"Haftada kaç ekmek dağıtıyoruz?|Kaç kapıya gidiyor?|Hangi gün çıkıyoruz?|Ekmek yetmezse ne yapıyoruz?|Ekmek bağışlamak isteyen ne yapsın?|Bir gün ekmek dağıtmaya gerek kalmasa ne yaparız?",
+ "Koli":"Kolideki 15 çeşidi sayabilir misin?|Bir koli kaç lira?|Bir aileye kaç gün yetiyor?|Koliyi kim hazırlıyor?|Ayda kaç koli çıkıyor?|İçine bir ürün daha koyabilsek ne olurdu?",
+ "Soba":"Bir evde soba kurmak ne kadar sürüyor?|Kuruluma kim gidiyor?|En çok neye dikkat ediyoruz?|Sobanın yanında ne götürüyoruz?|En çok hangi ay isteniyor?|Bu kış kaç ev daha bekliyor?",
+ "Ev teslimi":"Bu yıl kaç aile kendi evine girdi?|Tapu kimin adına çıkıyor?|Evi bulmak mı zor, hazırlamak mı?|İçine ilk ne koyuyoruz?|Anahtarı verirken ne diyorsun?|Sıradaki ev için ne eksik?",
+ "Çocuklar":"Çocuklar için en son ne yaptık?|Bir çocuktan duyduğun en güzel söz?|Bayramlığı kim seçiyor?|Yüzlerini neden göstermiyoruz?|En çok neye sevindiler?|Sıradaki etkinlik ne olsun?",
+ "Gönüllüler":"Kaç gönüllümüz var?|Yeni gelene ilk ne öğretiyoruz?|Vakti az olan nasıl destek olur?|En çok hangi işe insan lazım?|Arabası olan ne yapabilir?|Gönüllü olmak isteyen nereye yazsın?",
+ "Zor sorular":"Yetişemediğimiz aileye ne diyoruz?|Kasanın boşaldığı gün oldu mu?|Geri çevirdiğimiz bağış oldu mu, neden?|'Neden kameraya alıyorsunuz' diyene cevabın ne?|Yaptığımız bir hatayı söyle.|Bırakmayı düşündüğün oldu mu?",
+ "İlklerimiz":"İlk çaldığımız kapıyı hatırlıyor musun?|İlk bağışçımız kimdi? (İzin yoksa isim verme)|İlk kolinin içinde ne vardı?|İlk sobayı nasıl kurduk?|İlk teslim ettiğimiz evde ne hissettin?|İlk çocuk etkinliğimiz neydi?",
+ "Bir günümüz":"Dernekte gün nasıl başlıyor?|İlk telefonda genelde ne isteniyor?|Günde kaç kapı çalıyoruz?|En çok hangi iş vakit alıyor?|Günün son işi ne?|Eve dönünce aklında ne kalıyor?",
+ "Ramazan hazırlığı":"Bu Ramazan kaç koli hedefliyoruz?|Hazırlık kaç hafta önce başlıyor?|İftarı kaç kişilik kuruyoruz?|Otogarda, hastanede oruç açana nasıl yetişeceğiz?|En çok hangi gün gönüllü lazım?|Ramazan bitince ihtiyaç bitiyor mu?",
+ "2027 hedefi":"2027'de ilk hedefimiz ne?|Kaç aileye daha ulaşmak istiyoruz?|Bize en çok ne lazım: depo mu, araç mı?|Kaç gönüllü daha lazım?|Mersin'deki esnaftan ne isteriz?|Bir yıl sonra bu videoyu izlesek ne görmek istersin?"
  }},
 hangimiz: {
- tur:"Hangimiz?", hook:["Aynı anda parmakla göster 👇","Hacı Abi mi, ben mi? Karar sizin 👇","Bu videoda abi kardeşliğimiz bitebilir 👇"],
- cta:"Sizce kim haklı: Mehmet mi, Hacı Abi mi? 👇",
+ tur:"Hangimiz?", hook:["Dağıtımda bunları kim yapıyor? Karar sizin 👇"],
+ cta:"Sizce kim: Mehmet mi, Hacı Abi mi? 👇",
  paketler:{
- "Dağıtım":"Hangimiz daha çok koli taşır?|Hangimiz yolu kaybeder?|Hangimiz kapıda sohbete dalar?|Hangimiz önce yorulur?|Hangimiz 'son bir kapı daha' der?|Hangimiz daha çok dua alır?",
- "Huylar":"Hangimiz geç kalır?|Hangimiz daha inatçı?|Hangimiz daha çok çay içer?|Hangimiz önce sinirlenir?|Hangimiz önce gönül alır?|Hangimiz telefonu açmaz?",
- "Duygular":"Hangimiz önce ağlar?|Hangimiz ağladığını saklar?|Hangimiz çocuklarla çocuk olur?|Hangimiz gece olanları düşünür?|Hangimiz daha çok güldürür?|Hangimiz hayır diyemez?",
- "Kamera":"Hangimiz kamerayı sever?|Hangimiz lafı uzatır?|Hangimiz ilk çekimde bozar?|Hangimiz yorumları okur?|Hangimiz filtre ister?|Hangimiz ünlü olur?",
- "Yemek":"Hangimiz daha çok yer?|Hangimiz yemek yapabilir?|Hangimiz acıya dayanır?|Hangimiz hesabı öder?|Hangimiz son lokmayı alır?|Hangimiz 'tok' deyip yer?",
- "Çocukken":"Hangimiz daha yaramazdı?|Hangimiz cam kırdı?|Hangimiz okuldan kaçtı?|Hangimiz karnesini sakladı?|Hangimiz mahalle maçında kaleciydi?|Hangimiz bayramda en çok harçlık toplardı?",
- "Ramazan":"Hangimiz sahura kalkamaz?|Hangimiz iftarı dakika sayar?|Hangimiz ilk pideye saldırır?|Hangimiz oruçluyken gergin olur?|Hangimiz iftardan sonra uyur?|Hangimiz sofraya en çok misafir çağırır?",
- "Acil durum":"Lastik patlasa hangimiz değiştirir?|Araba bozulsa hangimiz panik yapar?|Yağmur bastırsa hangimiz devam eder?|Gece telefon çalsa hangimiz önce çıkar?|Koli devrilse hangimiz gülmeye başlar?|Son para kimin cebinden çıkar?"
+ "Dağıtım günü":"Hangimiz daha çok koli taşır?|Hangimiz adresi ilk seferde bulur?|Hangimiz kolileri iki kere sayar?|Hangimiz merdivende mola ister?|Hangimiz öğle yemeğini unutur?|Hangimiz 'son bir kapı daha' der?",
+ "Kapıda":"Hangimiz kapıda sohbete dalar?|Hangimiz 'bir çay için' teklifine hayır diyemez?|Hangimiz çocukla hemen arkadaş olur?|Hangimiz daha çok dua alır?|Hangimiz arabaya dönünce susar kalır?|Hangimiz gece yatınca o evi düşünür?",
+ "Koli hazırlarken":"Hangimiz 15 çeşidi daha hızlı dizer?|Hangimiz koli bandını kaybeder?|Hangimiz 'bu da sığar' der?|Hangimiz bir ürünü koymayı unutur?|Hangimiz içine fazladan bir şey koyar?|Hangimiz son koli bitmeden eve gitmez?",
+ "Telefon çalınca":"Hangimizin telefonu hiç susmaz?|Hangimiz gece arayana da çıkar?|Hangimiz DM'lere tek tek cevap verir?|Hangimiz aileyi sonra tekrar arayıp sorar?|Hangimiz 'yetişemedik' demekte zorlanır?|Hangimiz 'bakarız' demez, 'geliyoruz' der?",
+ "Çocuk etkinliğinde":"Hangimiz çocukların adını unutmaz?|Hangimiz oyunu çocuklardan çok ciddiye alır?|Hangimiz maçta çocuklara yenilir?|Hangimiz çocuklara söz verip duramaz?|Hangimiz pasta dağıtırken kendine ayırmayı unutur?|Hangimiz çocuklar gidince en çok yorulur?",
+ "Soba ve eşya":"Hangimiz soba borusunu ters takar?|Hangimiz 'ölçtüm, kapıdan geçer' der?|Hangimiz vidayı kaybeder?|Hangimiz koltuğun ağır tarafını tutar?|Hangimiz ilk ateşi yakar?|Hangimiz evden en son çıkar?",
+ "Karar anı":"Hangimiz 'bütçe yok' der?|Hangimiz listeye bir isim daha ekletir?|Hangimiz son koliyi ikiye bölmek ister?|Hangimiz eksik kalanı cebinden tamamlar?|Hangimiz 'bir yolu bulunur' deyip yola çıkar?|Sonunda hangimiz haklı çıkar?",
+ "Çekim yaparken":"Hangimiz kamera açılınca lafı uzatır?|Hangimiz ilk çekimde bozar?|Hangimiz 'bunu çekme' der?|Hangimiz bir yüz göründü diye videoyu sildirir?|Hangimiz yorumları tek tek okur?|Hangimiz çekim yaparken koliyi elinde unutur?",
+ "Ramazan'da":"Hangimiz iftara beş kala hâlâ yoldadır?|Hangimiz iftarını arabada açar?|Hangimiz pide kuyruğuna girer?|Hangimiz 'bir koli daha çıkar' der?|Hangimiz sofraya bir misafir daha çağırır?|Hangimiz bayram sabahı ilk kapıyı çalar?"
  }},
 tamamla: {
- tur:"Cümleyi tamamla", hook:["Cümleyi ben başlattım, Hacı Abi bitirdi 👇","Son cümleyi tamamlayamadı 👇","İlk aklına geleni söyle 👇"],
+ tur:"Cümleyi tamamla", hook:["Cümleyi ben başlattım, Hacı Abi bitirdi 👇"],
  cta:"Son cümleyi sen tamamla 👇",
  paketler:{
- "İyilik":"İyilik dediğin...|Bir kapıyı çalınca...|En güzel dua...|Kimse görmese de...|Param az ama...|Bugün bir kişi daha...",
- "Ekmek":"Bir ekmek bazen...|Ekmeği uzatınca...|Haftada [[ekmek]] ekmek demek...|Fırının kokusu...|Ekmeksiz ev...|Bir gün herkesin sofrasında...",
- "Çocuk":"Bir çocuk gülünce...|Dondurmayı görünce...|Bayramlığını giyen çocuk...|Çocukken ben...|Çocuklara borcumuz...|Büyüyünce onlar...",
- "Kış":"Soğuk bir evde...|Soba yanınca...|Bir battaniye...|Kar güzeldir ama...|Kışın en çok...|Kimse üşümesin diye...",
- "Biz":"Hacı Abi benim için...|Mehmet olmasa...|Bu dernek...|2020'den beri...|Yorulunca...|Biz bitti demeden...",
- "Bağışçı":"Bağış yapan bilsin ki...|Verdiğin bir koli...|Tanımadığın bir evde...|Az diye çekinme, çünkü...|Emanet demek...|Sen olmasan...",
- "Ramazan":"Ramazan denince...|İftar sofrası...|Bir hurma...|Komşusu açken...|Bu Ramazan sözümüz...|Bayram sabahı...",
- "Pişmanlık ve şükür":"Keşke daha önce...|İyi ki...|O gün anladım ki...|Bir daha olsa...|Hayat bana...|Bugün şükrettiğim şey..."
+ "Bir kapının önünde":"Kapıyı çalmadan önce içimden...|Kapı açılınca ilk baktığım...|'Kim gönderdi' diye sorduklarında...|Arabaya dönünce...|Bizi en çok bekleyen kapı...|Bir daha gitmemize gerek kalmayan ev...",
+ "Ekmek":"Haftada [[ekmek]] ekmek demek...|Dünden kalan ekmek...|Ekmek bitip kapı kalınca...|Bir ekmek gönderen bilsin ki...|Ekmek kasası boşalınca...|Bir gün ekmek dağıtmaya gerek kalmazsa...",
+ "Çocuk":"Bayramlığını giyen çocuk...|Pastada kendi adını görünce...|Çocukların yüzünü göstermiyoruz çünkü...|Bir çocuğa söz verince...|Çocuk kapıya koşunca...|Bu çocuklar büyüyünce...",
+ "Soba":"Soğuk bir eve girince...|İlk ateş yanınca...|Sobayı kurup çıkarken...|Soba yetişmeyen ev...|Bir soba bağışlayan bilsin ki...|Bu kış kimse üşümesin diye...",
+ "Ev teslimi":"Anahtarı uzatınca...|Tapuyu görünce...|Boş odaya ilk eşya girince...|Tadilat bitince...|Kendi evinde ilk gece...|Sıradaki ev...",
+ "Bizim dernek":"Bu dernek...|Sarı yeleği giyince...|'Umudun Adresi' demek...|Biz [[gonullu]] kişi...|Yorulduğumuz gün...|Biz bitti demeden...",
+ "Bağışçı":"Bağış yapan bilsin ki...|Alındı belgesi demek...|Az diye çekinme, çünkü...|İsmini yazmayan bağışçı...|Verdiğin bir koli...|Sen olmasan...",
+ "Yetişemediğimiz gün":"'Yetişemedik' demek...|Liste uzayınca...|Bir koli eksik kalınca...|Telefonu kapatınca...|O gece...|Ertesi sabah...",
+ "Ramazan":"Ramazan'da depomuz...|500 kişilik sofrada...|Otogarda iftar açan yolcu...|Son koliyi verince...|Bayram sabahı çaldığımız kapı...|Bu Ramazan sözümüz...",
+ "Gönüllü":"İlk gün gelen gönüllü...|Bir saati olan...|Arabası olan...|Birlikte koli yapınca...|İlk kapıdan dönen gönüllü...|Aramıza katılacak olana..."
  }},
 tahmin: {
- tur:"Tahmin et", hook:["Kaç tahmin edersin? Cevap sonda 👇","Kimse doğru bilemedi 👇","Tahminini şimdi yaz, sonra izle 👇"],
+ tur:"Tahmin et", hook:["Tahminini şimdi yaz, cevap sonda 👇"],
  cta:"İlk tahminin neydi? Dürüstçe yaz 👇",
  paketler:{
- "Koli kaç lira?":"Masadaki koliyi göster: sence bu kaç lira?|Bir ipucu: içinde 15 çeşit var.|Ürünleri tek tek çıkar, tahmin yükselsin.|CEVAP|Ortalama [[koliFiyat]] lira. Bir ailenin mutfağı.",
- "Kolide kaç çeşit var?":"Kapalı koliyi göster: kaç çeşit ürün var?|Hacı Abi tahmin etsin.|Tek tek çıkarıp yüksek sesle sayın.|CEVAP|15 çeşit: bulgur, pirinç, makarna, şehriye, yağ, salça, saralle, tuz, un, şeker, çay, fasulye, nohut, helva, zeytin.",
- "Haftada kaç ekmek?":"Sence haftada kaç ekmek dağıtıyoruz?|İpucu: bu arabaya sığıyor.|Ekmek kasalarını sırayla göster.|CEVAP|En az [[ekmek]] ekmek. Her hafta.",
- "Kaç aile?":"Listemizde kaç aile var sence?|Kaç gönüllüyüz, onu da tahmin et.|İki tahmini ekrana yaz.|CEVAP|[[aile]] aile, [[gonullu]] gönüllü. Hesabı siz yapın.",
- "Yılda kaç ekmek?":"Haftada en az [[ekmek]] ekmek. Peki yılda?|Hacı Abi kafadan hesaplasın.|Hesap makinesini aç.|CEVAP|{YIL_EKMEK} ekmekten fazla. Hepsi tek tek kapıya.",
+ "Bir koli kaç lira?":"Masadaki koliyi göster: sence bu kaç lira?|İpucu: içinde 15 çeşit var.|Ürünleri tek tek çıkar, tahmin yükselsin.|CEVAP|Ortalama [[koliFiyat]] lira. Bir ailenin mutfağı.",
+ "Kolide kaç çeşit var?":"Kapalı koliyi göster: içinde kaç çeşit ürün var?|Hacı Abi tahmin etsin.|Tek tek çıkarıp yüksek sesle sayın.|CEVAP|15 çeşit: bulgur, pirinç, makarna, şehriye, yağ, salça, fındık kreması, tuz, un, şeker, çay, fasulye, nohut, helva, zeytin.",
+ "Haftada kaç ekmek dağıtıyoruz?":"Sence haftada kaç ekmek dağıtıyoruz?|İpucu: hepsi bu arabaya sığıyor.|Ekmek kasalarını sırayla göster.|CEVAP|En az [[ekmek]] ekmek. Her hafta.",
+ "Listemizde kaç aile var?":"Listemizde kaç aile var sence?|Peki onlara kaç gönüllüyle yetişiyoruz?|İki tahmini de ekrana yaz.|CEVAP|[[aile]] aile, [[gonullu]] gönüllü. Hesabı siz yapın.",
+ "Yılda kaç ekmek eder?":"Haftada en az [[ekmek]] ekmek. Peki yılda?|Hacı Abi kafadan hesaplasın.|Hesap makinesini aç.|CEVAP|{YIL_EKMEK} ekmekten fazla. Hepsi tek tek kapıya.",
  "Bu koli kaç kilo?":"Koliyi kaldırmadan tahmin et: kaç kilo?|Hacı Abi kaldırsın, tahminini değiştirsin.|Tartıya koyun.|CEVAP|(Tartıda çıkan gerçek kiloyu göster)",
- "Kaç dakikada koli?":"15 çeşidi koliye kaç dakikada dizerim?|Kronometreyi başlat.|Mehmet dizer, Hacı Abi dikkatini dağıtır.|CEVAP|(Kronometredeki gerçek süreyi göster)",
- "Soba ne kadar sürede ısıtır?":"Oda şu an kaç derece? Termometreyi göster.|Sobayı kurduk. Bir saat sonra kaç olur?|Tahminleri yaz.|CEVAP|(Termometredeki gerçek dereceyi göster)"
+ "15 çeşit kaç dakikada koliye girer?":"15 çeşidi koliye kaç dakikada dizerim?|Kronometreyi başlat.|Mehmet dizer, Hacı Abi ürünleri uzatır.|CEVAP|(Kronometredeki gerçek süreyi göster)",
+ "Soba bu odayı kaç derece ısıtır?":"Oda şu an kaç derece? Termometreyi göster.|Sobayı kurduk. Bir saat sonra kaç olur?|Tahminleri yaz.|CEVAP|(Termometredeki gerçek dereceyi göster)",
+ "Bu arabaya kaç koli sığar?":"Araba boş. Sence kaç koli alır?|Hacı Abi bir sayı söylesin.|Hızlı kurguyla yükleyin, sayaç ekranda.|CEVAP|(Sığan gerçek koli sayısını göster)",
+ "Bir koli bir aileye kaç gün yeter?":"Bu koli dört kişilik eve kaç gün yeter?|Ürünleri masaya dizin, öğün öğün ayırın.|Hacı Abi tahminini değiştirsin.|CEVAP|(Kendi tecrübenizdeki gerçek süreyi söyle)"
  }},
 dogruyanlis: {
- tur:"Doğru mu yanlış mı", hook:["Hakkımızda söylenenler: doğru mu? 👇","Hacı Abi bir tanesine çok şaşırdı 👇","Sen de böyle mi biliyordun? 👇"],
+ tur:"Doğru mu yanlış mı", hook:["Dernekler hakkında söylenenler: doğru mu? 👇"],
  cta:"Kaçını doğru bildin? 👇",
  paketler:{
- "Dernekler":"Yardım derneklerinde herkes maaşlıdır.|Az bağış işe yaramaz.|Yardım sadece Ramazan'da lazım olur.|Gönüllü olmak için tecrübe gerekir.|Yardım isteyen herkes çalışmıyordur.",
- "Biz":"[[kurulus]] yılında kurulduk.|Haftada en az [[ekmek]] ekmek dağıtıyoruz.|Şoförümüz ayrı, kameramanımız ayrı.|[[gonullu]] gönüllüyüz.|Hacı Abi günde bir bardak çay içer.",
- "Bağış":"Nakit dışında bağış olmaz.|Bir koli birkaç yüz liradır.|İsimsiz bağış yapılamaz.|Kullanılmış eşya hiç işe yaramaz.|Bağışın nereye gittiği sorulmaz, ayıptır.",
- "Kış":"Mersin'de kimse üşümez.|Bir battaniye bir evi kurtarır.|Soba yazın alınmaz.|En çok istek ocakta gelir.|Sobayı herkes kurabilir.",
- "Çocuk":"Çocuklar en çok pahalı oyuncağa sevinir.|Bayramlıkta en önemlisi ayakkabıdır.|Çocuk soğukta dondurma istemez.|Çocuk her şeyi hemen söyler.|Çocuk en çok ilgiye sevinir.",
- "Gönüllülük":"Gönüllü olmak çok vakit ister.|Kas gücü olmayan yardım edemez.|Gönüllülük genç işidir.|Bir saat hiçbir şeye yetmez.|İnsan en çok verirken mutlu olur."
+ "Dernekler hakkında":"Dernekte çalışan herkes maaş alır.|Az bağış işe yaramaz.|Yardım yalnızca Ramazan'da gerekir.|Gönüllü olmak için tecrübe şart.|Bağışın nereye gittiği sorulmaz, ayıptır.",
+ "Bizim dernek":"Haftada en az [[ekmek]] ekmek dağıtıyoruz.|Şoförümüz ayrı, kameramanımız ayrı kişi.|[[gonullu]] gönüllüyüz.|Yardım ettiğimiz çocukların yüzünü gösteriyoruz.|Her bağışa alındı belgesi veriyoruz.",
+ "Bağış":"Nakit dışında bağış olmaz.|İsimsiz bağış yapılamaz.|İkinci el eşya hiç işe yaramaz.|Ekmek parası bağıştan sayılmaz.|Bir erzak kolisi birkaç yüz liradır.",
+ "Yardım isteyenler":"Yardım isteyen herkes çalışmıyordur.|İhtiyacı olan mutlaka kendisi arar.|Bir kere yardım alan hep alır.|İstemek kolaydır.|Evinde televizyon olanın ihtiyacı yoktur.",
+ "Kış yardımı":"Kış yardımı aralıkta düşünülür.|Bir battaniye bir evin derdini çözer.|Sobayı herkes güvenle kurabilir.|Soba verildi mi iş biter.|Mersin'de kimse üşümez.",
+ "Ev teslimi":"Ev teslim edilince iş biter.|Evin içi boş verilir.|Tapu derneğin üstünde kalır.|Tadilatın hepsini ustalar yapar.|Ev verdiğimiz aile evi sonra geri verir.",
+ "Gönüllülük":"Gönüllülük çok vakit ister.|Kas gücü olmayan yardım edemez.|Gönüllülük genç işidir.|Evden de gönüllü olunur.|Bir saat hiçbir şeye yetmez.",
+ "Kapıda":"Her kapıya aynı şey lazımdır.|Kapıya gidince önce fotoğraf çekeriz.|Çocuk açarsa yardımı ona bırakırız.|Kapıda uzun kalmak aileyi mutlu eder.|Yardım eden, kapıdan güçlü döner."
  }},
 dm: {
- tur:"DM'den gelenler", hook:["DM'den en çok bunu soruyorlar 👇","Yardıma ihtiyacın varsa bunu izle 👇","Bu soruyu bir kere cevaplıyoruz, kaydet 👇"],
+ tur:"DM'den gelenler", hook:["DM'den en çok bunu soruyorlar 👇"],
  cta:"Bu videoya ihtiyacı olan birine gönder 👇",
  paketler:{
  "Yardım için nasıl başvurulur?":"Bize ihtiyacı olan biri nereye yazmalı?|Yazarken neleri belirtmeli?|Yazdıktan sonra süreç nasıl işliyor?|Ne kadar sürede dönüş yapıyoruz?|Yorumlara açık adres ve telefon yazmasınlar, neden?",
- "Listeye nasıl alınıyor?":"Kimlerin ihtiyacı önce geliyor?|Eve ziyaret yapıyor muyuz?|Hangi mahallelere yetişebiliyoruz?|Yetişemediğimizde ne yapıyoruz?|Durumu düzelen aile ne yapıyor?",
+ "Listeye nasıl alınıyor?":"Kimlerin ihtiyacı önce geliyor?|Eve ziyaret yapıyor muyuz?|Hangi ilçelere yetişebiliyoruz?|Yetişemediğimizde ne yapıyoruz?|Durumu düzelen aile ne yapıyor?",
  "Komşum zor durumda, ne yapmalıyım?":"Başkası adına yazılabilir mi?|Komşumuzu nasıl incitmeden sorarız?|Bize hangi bilgiyi vermeli?|İsim vermek istemezse?|İlk küçük adım ne olabilir?",
- "Nasıl bağış yaparım?":"Nakit dışında ne getirebilirler?|Bir koli ne kadar? ([[koliFiyat]] lira)|İkinci el eşya alıyor muyuz?|Hangi eşyayı alamıyoruz?|Bağışın ulaştığını nasıl görecekler?",
+ "Nasıl bağış yaparım?":"Nakit dışında ne getirebilirler?|Bir koli ne kadar? ([[koliFiyat]] lira)|Alındı belgesini nasıl alıyorlar?|İsimsiz bağış oluyor mu?|Bağışın ulaştığını nasıl görecekler?",
+ "Eşya bağışlamak istiyorum, alıyor musunuz?":"Hangi eşyaları alıyoruz?|Hangilerini alamıyoruz, neden?|Evden alıyor muyuz?|Eşya kime gidiyor?|Fotoğrafını nereye göndersinler?",
  "Nasıl gönüllü olurum?":"Kimler gönüllü olabilir?|Haftada ne kadar vakit gerekir?|İlk gün ne yapacaklar?|Arabası olan ne yapabilir?|Nereye yazsınlar?",
- "Sahte hesaplara dikkat":"Resmî hesabımız hangisi?|Bizim adımıza para isteyen olursa?|Asla istemeyeceğimiz bilgiler neler?|Şüphelenen nereye sorsun?|Bu videoyu neden kaydetmeliler?"
+ "Zekâtımı, fitremi size verebilir miyim?":"Zekât bizde kime ulaşıyor?|Diğer bağışlardan ayrı tutuyor muyuz?|Fitre için son gün ne zaman?|Verildiğini nasıl bildiriyoruz?|Dini konuda emin olmayan kime danışsın?",
+ "Bu hesap gerçekten size mi ait?":"Resmî hesabımız hangisi?|Bizim adımıza para isteyen olursa?|Asla istemeyeceğimiz bilgiler neler?|Şüphelenen nereye sorsun?|Bu videoyu neden kaydetmeliler?"
  }}
 };
+/* kanca da soruyla aynı yerden: videonun en güçlü sorusu ilk karede */
+const HIZLI_KANCA={"Listeye nasıl giriliyor?":"İstemeye çekineni nasıl fark ediyorsunuz?","Koli":"Bir koli bir aileye kaç gün yetiyor?","Ev teslimi":"Bir aileye evinin anahtarını verirken ne diyorsun?","Çocuklar":"Çocukların yüzünü neden göstermiyoruz?","Gönüllüler":"Vakti az olan bile nasıl destek olur?","İlklerimiz":"İlk çaldığın kapıyı hatırlıyor musun?","Ekmek":"Ekmek yetmediği gün ne yapıyoruz?"};
+function sohbetKanca(k,ad){
+  const p=SOHBET[k].paketler[ad]; if(!p) return null; const q=doldur(p).split("|"), son=q[q.length-1], sade=s=>s.replace(/\s*\([^)]*\)\s*/g," ").trim();
+  if(k==="omubumu"||k==="hangimiz") return son.startsWith("(")?"Bu ikilemleri siz yazdınız, Hacı Abi cevapladı 👇":son+" 👇";
+  if(k==="hizli") return "Başkana sorduk: "+(HIZLI_KANCA[ad]||sade(son))+" 👇";
+  if(k==="tamamla") return "\""+q[0]+"\" Hacı Abi nasıl tamamladı? 👇";
+  if(k==="dogruyanlis") return "\""+son.replace(/\.$/,"")+"\" Doğru mu, yanlış mı? 👇";
+  if(k==="tahmin"||k==="dm") return ad+" 👇";
+  return null;
+}
 
 /* ---- GERÇEK ANILAR — Mehmet'in anlattıkları. Detay eklenmedi. ---- */
 const ANILAR = [
@@ -2279,7 +2301,7 @@ function sohbetDiyalog(k,ad){
   const yil=(parseInt(VERI.ekmek,10)||0)*52;
   const q=doldur(SOHBET[k].paketler[ad]).replace("{YIL_EKMEK}",yil?yil.toLocaleString("tr-TR"):"___").split("|");
   const out=[], M=t=>out.push({who:"Mehmet",line:t}), H=t=>out.push({who:"Hacı Abi",line:t}), S=t=>out.push({who:"🎬 Sahne",line:t});
-  if(k==="omubumu"){ M("Hacı Abi, düşünmek yok. Hazır mısın?"); q.forEach((x,i)=>{ M(x); if(i===q.length-1) S("Sus ve bekle. Cevaptan önceki sessizliği kesme."); }); H("(Kendi cevapları. Soruları önceden gösterme.)"); }
+  if(k==="omubumu"){ M("Hacı Abi, her şeye yetişemiyoruz. Seçmek zorundasın."); q.forEach((x,i)=>{ M(x); if(i===q.length-1) S("Sus ve bekle. Cevaptan önceki sessizliği kesme."); }); H("(Kendi cevapları. Soruları önceden gösterme.)"); S("En az iki soruda 'Neden?' diye sor. Asıl video o cevapta."); }
   else if(k==="pasaparola"){ M("Hacı Abi, pasaparola. 60 saniyen var."); q.forEach(x=>M(x)); H("(Bilemezse 'pas' der, sona döneriz.)"); S("Ekranda doğru, yanlış ve kalan süre sayacı."); }
   else if(k==="ay"){ M("Hacı Abi, "+ad+" ayının hesabını verelim."); M("Bu ay kaç ekmek dağıttık?"); H("___ ekmek. (Haftada en az "+VERI.ekmek+", gerçek toplamı söyle)"); M("Kaç koli ulaştırdık?"); H("___ koli. (Defterden bak)"); M(q[0]); H("(Kendi cevabı)"); M("Peki neyi yetiştiremedik?"); H("(Dürüst cevap. Güveni en çok bu cümle kurar.)"); M(q[1]); H("(Kendi cevabı, sonra karar takipçiye)"); }
   else if(k==="tahmin"){ q.forEach((x,i)=>{ if(x==="CEVAP") return; if(q[i-1]==="CEVAP") S("CEVAP: "+x); else M(x); }); }
@@ -2300,12 +2322,12 @@ function genChat(sub){
   let dialog,hook,cta,tur;
   if(s.k==="ani"){ dialog=s.a.dialog.map(satirAyir); hook=s.a.hook; cta=s.a.cta; tur="Yaşanmış anı"; }
   else if(s.k==="fikir"){ dialog=s.a.dialog.map(satirAyir).map(x=>({who:x.who==="{A}"?"Mehmet":x.who==="{B}"?"Hacı Abi":"🎬 Sahne",line:x.line})); hook="Bir fikrimiz var. Yapalım mı? 👇"; cta="Yapalım mı, yapmayalım mı? 👇"; tur="Fikir tartışması"; }
-  else { const T=SOHBET[s.k]; dialog=sohbetDiyalog(s.k,s.ad); hook=pick(T.hook); cta=T.cta; tur=T.tur; }
+  else { const T=SOHBET[s.k]; dialog=sohbetDiyalog(s.k,s.ad); hook=sohbetKanca(s.k,s.ad)||pick(T.hook); cta=T.cta; tur=T.tur; }
   const hizliMi=!["ani","fikir","ay","dm"].includes(s.k);
   const shots= s.k==="ani"
     ? ["Mehmet omuz üstü plan, Hacı Abi dinliyor","Anlatım başlayınca yavaşça yaklaş","Yüz yerine obje: soba, ekmek, telefon, kapı","Sessizlik anı, müzik kesilir","Son cümle Mehmet'in yakın planı"]
     : ["İlk kare soruyla başlar, selam yok","İkili sabit plan, telefon göz hizasında","Her cevapta yakın plana sert kesme","Gülme ve duraksama anlarını bırak","Son soru ekranda büyük yazı"];
-  const {total,tl}=buildTimeline(shots,{total:hizliMi?rnd(22,38):rnd(35,55)});
+  const {total,tl}=buildTimeline(shots,{total:hizliMi?rnd(32,50):rnd(35,55)});
   return {
     format:"chat", subLabel:tur, title:s.ad, hook:{tip:tur,metin:hook}, cta,
     scene:{mekan:setup.mekan,zaman:setup.zaman,kisiler:IKILI,atmosfer:"Abi kardeş samimiyeti"},
@@ -2413,7 +2435,7 @@ Ramazan Bitti, Sofra Bitmedi|Ramazan'da 1000 koli. Ya sonra? 👇|Dolu depo;Ayn�
 Teşekkür Zinciri|Bu Ramazan'ı kim yaptı? 👇|Fırıncı, şoför, gönüllü, bağışçı (izinle);Her biri tek kelime;Hepsi aynı karede;Son: 'Sen'|Bir teşekkür de sen bırak 👇|`}};
 const RAMAZAN={}; Object.keys(RAMAZAN_HAM).forEach(k=>RAMAZAN[k]={ad:RAMAZAN_HAM[k].ad,liste:RAMAZAN_HAM[k].liste.split("\n").map(s=>{const [baslik,hook,adim,cta,not]=s.split("|");return {baslik,hook,adim:adim.split(";"),cta,not};})});
 /* 29 gün: 8 Şubat - 8 Mart 2027. R = Reels, S = story */
-const RAMAZAN_GUN=`S|İlk sahur: şehir uyurken yanan depo ışığı|R|O mu bu mu, Ramazan özel: iftar mı, sahur mu?|S|Günün pidesi ve arabadaki kokusu|R|Koli bandı: 15 çeşit, tek koli|S|Anket: kumanyaya hurma mı, kuru üzüm mü?|R|Otogarda ezan: ilk kumanya günü|R|1. haftanın hesabı|S|Hacı Abi'nin iftara 1 saat kala hali|R|Şoför şoföre: Mehmet'ten yoldakilere kumanya|S|Bir takipçinin kutuya yazdığı not|R|Pide kapı kapı|S|Soru kutusu: en özlediğin iftar?|R|Hangimiz? Ramazan özel|R|2. haftanın hesabı ve yaşanmış bir anı|S|Tencere başında bugünün menüsü|R|Pasaparola: Ramazan turu|S|Depo kaç koli boşaldı?|R|Hastane bahçesine iftar (izinli)|S|Gönüllünün sahuru|R|Büyük iftar: boş masadan dolu sofraya|R|3. haftanın hesabı: hedefe ne kadar kaldı?|S|Bayramlık rafları açılıyor|R|Kendi bayramlığını seç|S|Anket: şeker mi, çikolata mı?|R|Helva günü|S|Kadir Gecesi: sessiz bir dua karesi|R|Bayram ayakkabısı|R|Ramazan'ın hesabı: bütün rakamlar|S|Son iftar ve ekipten teşekkür`.split("|").reduce((a,x,i,t)=>{ if(i%2===0) a.push({r:x==="R",ne:t[i+1]}); return a; },[]);
+const RAMAZAN_GUN=`S|İlk sahur: şehir uyurken yanan depo ışığı|R|O mu bu mu, Ramazan özel: otogar mı, hastane mi?|S|Günün pidesi ve arabadaki kokusu|R|Koli bandı: 15 çeşit, tek koli|S|Anket: kumanyaya hurma mı, kuru üzüm mü?|R|Otogarda ezan: ilk kumanya günü|R|1. haftanın hesabı|S|Hacı Abi'nin iftara 1 saat kala hali|R|Şoför şoföre: Mehmet'ten yoldakilere kumanya|S|Bir takipçinin kutuya yazdığı not|R|Pide kapı kapı|S|Soru kutusu: en özlediğin iftar?|R|Hangimiz? Ramazan özel|R|2. haftanın hesabı ve yaşanmış bir anı|S|Tencere başında bugünün menüsü|R|Pasaparola: Ramazan turu|S|Depo kaç koli boşaldı?|R|Hastane bahçesine iftar (izinli)|S|Gönüllünün sahuru|R|Büyük iftar: boş masadan dolu sofraya|R|3. haftanın hesabı: hedefe ne kadar kaldı?|S|Bayramlık rafları açılıyor|R|Kendi bayramlığını seç|S|Anket: şeker mi, çikolata mı?|R|Helva günü|S|Kadir Gecesi: sessiz bir dua karesi|R|Bayram ayakkabısı|R|Ramazan'ın hesabı: bütün rakamlar|S|Son iftar ve ekipten teşekkür`.split("|").reduce((a,x,i,t)=>{ if(i%2===0) a.push({r:x==="R",ne:t[i+1]}); return a; },[]);
 function ramazanTakvim(){
   const gunAd=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"], ayAd=["Oca","Şub","Mar"];
   return { format:"ramazan", subLabel:"29 günlük takvim", title:"Ramazan 2027 günlük plan", hook:{tip:"8 Şubat - 8 Mart",metin:"Her gün bir iz. Haftada 4 video, kalan günler story."},
@@ -2684,31 +2706,31 @@ const SAHA={
   soru:["Hacı Abi, koliye ilk ne konur?","Bir koli kaç kişilik eve kaç gün yeter?","Koliyi hazırlarken en çok neyi unutuyoruz?","Bugün kaçıncı kapıdayız?","Kapıyı çalınca ilk ne diyorsun?"]},
  ekmek:{ad:"Ekmek",nesne:"ekmek",once:"Boş ekmek kasaları, fırının önü",sonra:"Kasalar boş, araba kokuyor, son poşet elde",surpriz:"Ekmek poşetinin yanından sıcak bir poğaça çıkıyor",
   kanca:["Sabahın bu saatinde arabada ne kokuyor? 👇","Haftada en az [[ekmek]] ekmek. İlki kime gidiyor? 👇","Ekmek kapıda kaç dakika sıcak kalır? 👇"],
-  soru:["Hacı Abi, saat kaçta kalktın?","Yolda ucunu koparan oldu mu, doğru söyle.","Ekmek neden her hafta, neden bir kere değil?","En çok hangi kapıda sohbete tutuluyorsun?"]},
+  soru:["Hacı Abi, bu ekmek kaç eve yetecek?","Bugün kaç kapıya gidiyoruz?","Ekmek neden her hafta, neden bir kere değil?","En çok hangi kapıda sohbete tutuluyorsun?"]},
  soba:{ad:"Soba",nesne:"soba",once:"Soğuk oda, boş soba yeri, nefesin buharı",sonra:"İlk ateş, sobanın camında ışık",surpriz:"Soba yandıktan sonra üstüne çaydanlık ve kestane konuyor",
   kanca:["Bu odada bu gece ilk kez soba yanacak 👇","Soba kurmanın en zor yeri neresi? 👇","İçerisi dışarıdan soğuktu 👇"],
-  soru:["Hacı Abi, borunun yönünü kim ayarladı?","İlk ateşi kim yakacak?","Soba kurarken en çok neye dikkat ediyorsun?","Sen çocukken evde soba var mıydı?"]},
+  soru:["Hacı Abi, borunun yönünü kim ayarladı?","İlk ateşi kim yakacak?","Soba kurarken en çok neye dikkat ediyorsun?","Bu evde dün gece nasıl ısınmışlar?"]},
  et:{ad:"Et",nesne:"et paketi",once:"Boş soğutucu kutular",sonra:"Ocakta tencere, sadece buharı görünüyor",surpriz:"Et paketinin yanından o yemeğin baharatı ve pirinci çıkıyor",
   kanca:["Bu paketle akşama ne pişer? 👇","Kıyma mı, kuşbaşı mı? Kapıda sorduk 👇","Bu kutunun soğuk kalması lazım. Yarışıyoruz 👇"],
-  soru:["Hacı Abi, eti soğuk tutmak için ne yapıyoruz?","Sen olsan bununla ne pişirirsin?","Kaç kapımız kaldı?","Mersin'de et deyince akla ne gelir?"]},
+  soru:["Hacı Abi, eti soğuk tutmak için ne yapıyoruz?","Bu paket bir eve kaç öğün olur?","Kaç kapımız kaldı?","Et neden her haftanın listesinde yok?"]},
  yemek:{ad:"Sıcak yemek",nesne:"yemek",once:"Boş kazan, kepçe elde",sonra:"Kazanın dibi görünüyor, kepçe duruyor",surpriz:"Son tabaktan sonra tatlı tepsisi geliyor",
-  kanca:["Bu kazan kaç dakikada biter? Tahmin et 👇","Yemeğin tuzuna kim baktı? 👇","Son tabak kime kaldı? 👇"],
-  soru:["Hacı Abi, bugün mönüde ne var?","Tadına baktın mı, dürüst ol.","Kazanı kim yıkayacak?","Bir kazandan kaç kişi doyuyor?"]},
+  kanca:["Bu kazan kaç dakikada biter? Tahmin et 👇","Bu kazandan kaç kişi doyacak? 👇","Son tabak kime kaldı? 👇"],
+  soru:["Hacı Abi, bugün mönüde ne var?","Bu yemeği nerede pişirdik?","Yemek artarsa ne yapıyoruz?","Bir kazandan kaç kişi doyuyor?"]},
  dondurma:{ad:"Dondurma",nesne:"dondurma",once:"Kapalı dondurma dolabı, sıcak asfalt",sonra:"Boş kutu, yalanan külahlar",surpriz:"Dondurmayı bu kez çocuklar Hacı Abi'ye veriyor",
-  kanca:["Erimeden yetiştirebilecek miyiz? 👇","Hacı Abi çikolatalı mı alır, limonlu mu? 👇","En hızlı biten hangisi oldu? 👇"],
-  soru:["Hacı Abi, sen hangisini alıyorsun?","Kaç dakikamız var bu erimeden?","Çocukken dondurmaya kaç para verirdin?","İkinciyi isteyene ne diyoruz?"]},
+  kanca:["Erimeden yetiştirebilecek miyiz? 👇","Bu mahallede bugün dondurma günü 👇","En hızlı biten hangisi oldu? 👇"],
+  soru:["Hacı Abi, bugün kaç çocuğa yetecek?","Erimeden kaç kapıya yetişiriz?","Dondurmayı neden bu mahalleye getirdik?","İkinciyi isteyene ne diyoruz?"]},
  ikram:{ad:"Çikolata",nesne:"ikram",once:"Kapalı bir kutu, içi görünmüyor",sonra:"Boş kutu ve ceplere giren eller",surpriz:"Kutunun dibinden küçük birer not çıkıyor",
-  kanca:["Bu kutuda ne var? Üç hakkın var 👇","Cebinden çikolata çıkan başkan 👇","Son bir tane kaldı. Kime verdik? 👇"],
-  soru:["Hacı Abi, cebinde kaç tane sakladın?","Çikolata mı, bisküvi mi?","İlk koşan kim olacak, tahminin?","Bunu en son sana kim vermişti?"]},
+  kanca:["Bu kutuda ne var? Üç hakkın var 👇","Bir çikolata bir çocuğun gününü değiştirir mi? 👇","Son bir tane kaldı. Kime verdik? 👇"],
+  soru:["Hacı Abi, bugün kaç çocuğa uğruyoruz?","Erzak götürürken neden yanına bunu da koyuyoruz?","Çocuk kapıya koşunca ne yapıyorsun?","Bu kutuyu kim doldurdu?"]},
  esya:{ad:"Ev eşyası",nesne:"eşya",once:"Boş oda, ayak sesi yankılanıyor",sonra:"Aynı oda, lamba yanıyor",surpriz:"Eşyalar yerleşince masanın üstüne ailenin sevdiği küçük bir şey konuyor",
   kanca:["Bu oda bir saat sonra tanınmayacak 👇","Bu dolap bu kapıdan geçer mi? 👇","Boş bir evde ilk ne kurulur? 👇"],
-  soru:["Hacı Abi, bu dolap bu kapıdan geçer mi?","Bir eve önce ne lazım?","Belin nasıl, doğru söyle.","Kaçıncı katta asansör bozuk çıktı?"]},
+  soru:["Hacı Abi, bu dolap bu kapıdan geçer mi?","Bir eve önce ne lazım?","Bu eşyalar nereden geldi?","Bugün kaçıncı kata çıkıyoruz?"]},
  bayramlik:{ad:"Bayramlık",nesne:"bayramlık",once:"Askıda tek bir küçük ceket",sonra:"Boş askı, kapıdan çıkan yeni ayakkabılar",surpriz:"Paketin içinden ceketin rengine uygun bir toka ya da papyon çıkıyor",
-  kanca:["Bu ayakkabı ilk nereye yürüyecek? 👇","Bayramlığını kendisi seçti 👇","Hacı Abi'nin ilk bayramlığı ne renkti? 👇"],
-  soru:["Hacı Abi, senin ilk bayramlığın neydi?","Numarayı doğru aldık mı?","Çocuğa mı bıraksak, biz mi seçsek?","Bayram sabahı ilk ne giyilir?"]},
+  kanca:["Bu ayakkabı ilk nereye yürüyecek? 👇","Bayramlığını kendisi seçti 👇","Bedeni yanlış aldıysak ne olacak? 👇"],
+  soru:["Hacı Abi, bedeni belli etmeden nasıl öğrendik?","Kaç çocuğun bayramlığı hazır?","Çocuk mu seçti, biz mi seçtik?","Kardeşi de var, ona ne aldık?"]},
  kirtasiye:{ad:"Kırtasiye",nesne:"çanta",once:"Boş okul çantası, fermuarı açık",sonra:"Fermuar kapanıyor, çanta sırtta",surpriz:"Çantanın ön gözünden adsız, güzel bir not çıkıyor",
-  kanca:["Bu çantada eksik ne? 👇","Hacı Abi'nin karnesi nasıldı? 👇","İlk ders zili çalmadan yetişmemiz lazım 👇"],
-  soru:["Hacı Abi, en sevdiğin ders neydi?","Karnen nasıldı, dürüst ol.","Çantaya en son ne koyuyoruz?","Silgiyi kaybetmeden dönem bitiren oldu mu?"]}
+  kanca:["Bu çantada eksik ne? 👇","Bu çantayı çocuğun kendisi seçti 👇","İlk ders zili çalmadan yetişmemiz lazım 👇"],
+  soru:["Hacı Abi, bu çantanın içinde neler var?","Listeyi kim hazırladı?","Okul açılmadan kaç çocuğa yetişeceğiz?","Çantanın yanında en çok ne eksik oluyor?"]}
 };
 const SAHA_YAPI=[
  {k:"konus",c:"sohbet",ad:"Dağıtımın önünde sohbet",neden:"Aynı dağıtım, sessiz değil konuşmalı. Arkada iş sürer, önde iki kişi konuşur."},
@@ -2742,6 +2764,10 @@ function genDist(sub,yapi){
     music:{ad:Y.k==="konus"?"Kısık, sözsüz bir ritim":"Müziksiz, oradaki ses",his:"konuşmanın önüne geçmesin"},caption:temiz(hook)+"\n\n"+temiz(cta),hashtags:["#Mersin","#dernek","#iyilik","#gönüllülük","#"+S.ad.toLocaleLowerCase("tr-TR").replace(/ /g,""),"#reels","#keşfet"]};
 }
 
+/* röportaj soruları da dernekten çıkar: güven, ihtiyaç, bağış, gönüllülük */
+POOL.roportaj.tek_soru_bankasi=[["Bu kolide 15 çeşit ürün var. Sence kaç lira?","Tahmin"],["Bir aileyi bir ay doyurmak sence kaça gelir?","Tahmin"],["Bir günlüğüne derneğin başında olsan ilk hangi kapıya giderdin?","Hayal"],["Elinde tek soba var: bebekli eve mi verirdin, yalnız yaşayan yaşlıya mı?","İkilem"],["Derneklere güveniyor musun? Neden?","Güven"],["Bağış yaptığında ne görmek içini rahatlatır?","Güven"],["Yardım ederken kamera olmalı mı, olmamalı mı?","İkilem"],["Sence insanlar neden yardım istemeye çekiniyor?","Farkındalık"],["Sence insanlar neden yardım etmeye çekiniyor?","Farkındalık"],["Komşunun zor durumda olduğunu nereden anlarsın?","Komşuluk"],["Bu mahallede en çok neye ihtiyaç var?","Yerel"],["Haftada bir saatin olsa dernekte ne yapardın?","Gönüllülük"],["Evinde kullanmadığın hangi eşya başka bir eve iyi gelir?","Bağış"],["Az bağış işe yarar mı, ne dersin?","Bağış"],["En son kime, kimse bilmeden yardım ettin?","İtiraf"],["Bir çocuğa bayramlık alsan neye dikkat ederdin?","Çocuk"],["Göndereceğin koliye bir not yazsan ne yazardın?","Duygu"],["Mersin'de kışın üşüyen ev var mı sence?","Farkındalık"],["Ramazan'da sofrana bir kişi daha çağırsan kimi çağırırdın?","Ramazan"],["Herkesin gördüğü iyilik mi, kimsenin görmediği iyilik mi?","İkilem"]].map(x=>({soru:x[0],tema:x[1],kime:"herkes"}));
+POOL.roportaj.targets.sokak.sorular=["Sence bir erzak kolisi kaç lira?","İhtiyacı olan birini nasıl fark edersin?","Bir derneğe bağış yaptın mı, neden yaptın ya da yapmadın?","Bağışının nereye gittiğini nasıl bilmek isterdin?","İyilik yapmak için zengin olmak gerekir mi?","Komşunun aç olduğunu bilsen ilk ne yapardın?","Bir çocuğa bayramlık mı alırdın, evine erzak mı?","Yardım alan kişi videoda görünmeli mi?","Hiç ismini söylemeden yardım ettin mi?","Haftada bir saatini gönüllülüğe ayırır mıydın?","Bu şehirde en çok kimler gözden kaçıyor?","Zor durumda olsan yardım isteyebilir miydin?"];
+
 /* ===== HAFTA — haftanın 4 videosu metniyle hazır, sonucu karneye yazılır, tutmayan öneri geriye düşer ===== */
 let SENKRON=false, BAGLI=false, TREND=null, haftaSec=null;
 const sahipMi=()=>YONETICI||depoOku("fabrika_sahip",false)===true;
@@ -2762,9 +2788,10 @@ function tipik(c,o){ const x=o.cek.find(y=>y.k===c&&y.n>=3); if(x) return Math.r
   const kon=o.L.filter(v=>["sohbet","anlatim","skec","hikaye"].includes(cekimBul(v))); return Math.round(orta((c!=="goruntu"&&kon.length>=3?kon:o.L).map(v=>v.izlenme))); }
 const turCekim=t=>{ const [f,a]=t.split("|"); return f==="chat"||f==="roportaj"?"sohbet":f==="fun"&&a==="ekip"||f==="trend"||f==="viral"?"skec":f==="emanet"?"anlatim":"goruntu"; };
 let PLAN_TARIH=null;
+const SURUM=2; // içerik bankası değişince artar: çekilmemiş planlar yeni metinlerle yenilenir
 function hesapAyi(){ const d=PLAN_TARIH?new Date(PLAN_TARIH+"T12:00"):new Date(); if(d.getDate()<24) d.setDate(0); return ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"][d.getMonth()]; }
 function icerikYaz(t){ const [f,a]=t.split("|"); return JSON.parse(JSON.stringify(produce(f,a||undefined))); }
-function slotYap(tip,t,neden,o,d){ d=d||icerikYaz(t); const c=d.cekim||turCekim(t); return {tip,t,c,neden,bek:tipik(c,o),d,video:null}; }
+function slotYap(tip,t,neden,o,d){ d=d||icerikYaz(t); const c=d.cekim||turCekim(t); return {tip,t,c,neden,bek:tipik(c,o),d,video:null,sr:SURUM}; }
 
 const SOHBET_SIRA=["omubumu","hizli","hangimiz","pasaparola","tahmin","dogruyanlis","tamamla","dm","ani"].map(a=>"chat|"+a);
 const DENEME=["fun|ekip","roportaj|sokak","trend|","fun|cocuk","roportaj|esnaf","emanet|","roportaj|gonullu","etkinlik|"];
@@ -2794,8 +2821,15 @@ function haftaPlani(id){
   } finally { PLAN_TARIH=null; }
   return S;
 }
+function haftaYenile(h){
+  if(h.id<haftaNo(bugun())||h.slots.every(s=>slotVideo(s)||(s.sr||1)>=SURUM)) return h;
+  const o=ogren(), oz=OZEL_HAFTA[h.id]?OZEL_HAFTA[h.id]():[]; PLAN_TARIH=gunEkle(haftaBas(h.id),3);
+  try{ h.slots=h.slots.map(s=>{ if(slotVideo(s)||(s.sr||1)>=SURUM) return s; const x=oz.find(y=>y[3].title===s.d.title); return x?slotYap(x[0],x[1],x[2],o,x[3]):/^(chat|dist|roportaj)\|/.test(s.t)?slotYap(s.tip,s.t,s.neden,o):Object.assign(s,{sr:SURUM}); }); } finally{ PLAN_TARIH=null; }
+  if(h.gecici) depoYaz("fabrika_hafta",haftalar().map(x=>x.id===h.id?h:x)); else haftaYaz(h);
+  return h;
+}
 function haftaAl(id,yap){
-  let h=haftalar().find(x=>x.id===id); if((h&&h.slots.length)||!yap) return h||null;
+  let h=haftalar().find(x=>x.id===id); if(h&&h.slots.length) return yap?haftaYenile(h):h; if(!yap) return h||null;
   h=Object.assign({id,takipci:null},h||{},{slots:haftaPlani(id)});
   if(YONETICI&&SENKRON) haftaYaz(h); else { h.g=1; h.gecici=true; depoYaz("fabrika_hafta",[h].concat(haftalar().filter(x=>x.id!==id)).sort((a,b)=>b.id-a.id)); }
   return h;
@@ -2892,7 +2926,7 @@ const OZEL_HAFTA={20261228:()=>[
   d:["Mehmet|Hacı Abi, yıl bitiyor. Hesabı verelim mi?","Hacı Abi|Verelim. Eksiği de söyleyelim.","Mehmet|Bu yıl kaç aile kendi evine girdi?","Hacı Abi|8 aile. (Çekmeden önce rakamı kontrol et)","Mehmet|Kaç evi tadilat ettik?","Hacı Abi|4 ev. (Kontrol et)","Mehmet|Kaç soba kurduk?","Hacı Abi|100 soba. (Kontrol et)","Mehmet|Seni en çok hangi gün etkiledi?","Hacı Abi|(Kendi cevabı. Acele etmesin, duraksamayı kesme)","Mehmet|Peki neye yetişemedik?","Hacı Abi|(Dürüst cevap. Güveni en çok bu cümle kurar)","Mehmet|2027'de ilk iş ne olsun?","Hacı Abi|(Kameraya döner) Onu bizi izleyenler söylesin."],
   an:"Hacı Abi'nin \"yetişemediğimiz\" sorusunda durduğu an. Müziği orada kes.",plan:["İlk karede soru ekranda, selam yok","İkili plan, telefon göz hizasında, arkada koliler","Her rakam ekrana büyük yazı olarak gelsin","\"Yetişemediğimiz\" sorusunda yakın plan","Hacı Abi kameraya döner, soru ekranda"],cta:"2027'de ilk önce ne yapalım? Yoruma yaz 👇",not:"Rakamları defterden doğrula. Emin olmadığını söyleme, çıkar.",why:"İzleyen hesabın sonunu bekler. Eksiği söylemek, başarıyı saymaktan daha inandırıcıdır.",muzik:"Kısık, sözsüz bir ritim"})],
  ["birlesim","dist|soba","Reklamsız en çok izlenenlerinden biri soba kurulumuydu. Mevsimi şimdi, bu kez konuşmalı.",ozelIcerik({f:"dist",alt:"Soba",ad:"İlk ateş",c:"hikaye",sure:35,hook:"Bu odada bu gece ilk kez soba yanacak 👇",
-  d:["🎬 Sahne|Soğuk oda, boş soba yeri. Mehmet'in nefesi görünüyor.","Mehmet|Hacı Abi, içerisi dışarıdan soğuk.","Hacı Abi|(Kendi cevabı)","🎬 Sahne|Soba taşınıyor, borular takılıyor. Hızlı kesmeler.","Mehmet|Bu boru doğru yöne mi bakıyor?","Hacı Abi|(Kendi cevabı, gülüşme kalsın)","Mehmet|Sen çocukken evde soba var mıydı?","Hacı Abi|(Kendi anısı, tek cümle)","🎬 Sahne|Kibrit. İlk ateş. Üç saniye kimse konuşmaz.","Mehmet|(Kısık sesle) Oldu Hacı Abi."],
+  d:["🎬 Sahne|Soğuk oda, boş soba yeri. Mehmet'in nefesi görünüyor.","Mehmet|Hacı Abi, içerisi dışarıdan soğuk.","Hacı Abi|(Kendi cevabı)","🎬 Sahne|Soba taşınıyor, borular takılıyor. Hızlı kesmeler.","Mehmet|Bu boru doğru yöne mi bakıyor?","Hacı Abi|(Kendi cevabı, gülüşme kalsın)","Mehmet|Bu evde dün gece nasıl ısınmışlar?","Hacı Abi|(Kendi cevabı, aileyi tarif etmeden)","🎬 Sahne|Kibrit. İlk ateş. Üç saniye kimse konuşmaz.","Mehmet|(Kısık sesle) Oldu Hacı Abi."],
   an:"İlk ateşin odayı aydınlattığı üç saniye. Müzik yok, çıtırtı kalsın.",plan:["Soğuk oda, boş soba yeri, yazı ekranda","Sobanın içeri girişi, tek plan","Boru takılırken ikilinin konuşması","Kibrit ve ilk ateş, yakın plan","Sobanın camındaki ışık, soru ekranda"],cta:"Sobanın sesi sana neyi hatırlattı? Yoruma yaz 👇",not:SAHA_NOT+" Bacayı ve dedektörü kontrol etmeden evden çıkma.",why:"Baştaki soğuk oda bir söz verir: ateş yanacak. İzleyen onu görmek için kalır.",muzik:"Müziksiz, odanın sesi"})],
  ["birlesim","dist|erzak","Reklamsız 28 bin izlenen pasta videosunda sürpriz vardı. Aynı duygu, sıradan bir erzak teslimiyle.",ozelIcerik({f:"dist",alt:"Erzak",ad:"Kolinin üstündeki",c:"hikaye",sure:35,hook:"Bunu beklemiyorlardı 👇",
   d:["🎬 Sahne|Arabanın içi. Mehmet kısık sesle konuşur.","Mehmet|Hacı Abi, bugün kolinin üstünde bir şey var. Çaktırma.","Hacı Abi|(Kendi cevabı)","🎬 Sahne|Kapı. Her zamanki gibi teslim, her şey normal.","Mehmet|Hacı Abi, bir de şu üstteki vardı.","🎬 Sahne|Koli açılır. Ailenin daha önce söylediği küçük ihtiyaç çıkar: bir mont, bir ütü, bir battaniye.","🎬 Sahne|Müzik yok, oradaki ses kalsın. Üç saniye bekle.","Mehmet|(Arabaya dönünce) Nasıldı Hacı Abi?","Hacı Abi|(Kendi cevabı)"],
@@ -2950,7 +2984,7 @@ const madde=L=>L&&L.length?`<ul>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`
 function diyalog(d){
   const M=d.dialog.filter(x=>x.who==="Mehmet"), H=d.dialog.filter(x=>x.who==="Hacı Abi");
   if(d.format==="chat"&&d.subLabel!=="Yapay zekâ"&&M.length>3&&H.length<2){
-    const g=d.dialog.filter(x=>x.who!=="Mehmet"), s=M.filter(x=>!/^Hacı Abi, (düşünmek|pasaparola)/.test(x.line));
+    const g=d.dialog.filter(x=>x.who!=="Mehmet"), s=M.filter(x=>!/^Hacı Abi, (her şeye|pasaparola)/.test(x.line));
     return blok("Sorular",`<ol class="karolar">${s.map(x=>`<li>${esc(x.line)}</li>`).join("")}</ol>`)+(g.length?blok("Çekerken",madde(g.map(x=>x.line.replace(/^\(|\)$/g,""))).replace("<ul>",'<ul class="metin">')):"");
   }
   return blok("Konuşma",`<div class="konusma">${d.dialog.map(x=>/Sahne/.test(x.who)?`<div class="sahne">${esc(x.line)}</div>`:`<div class="balon${x.who==="Hacı Abi"?" sag":""}"><small>${esc(x.who)}</small>${esc(x.line)}</div>`).join("")}</div>`);
