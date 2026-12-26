@@ -129,10 +129,11 @@ export async function POST(request: NextRequest) {
     let facts: unknown = null;
     try {
       const sql = db();
-      if (!performanceRows.length) performanceRows = await sql`
+      const arsiv = await sql`
         select c.content_type, left(c.caption, 160) as caption, m.views, m.likes, m.comments, m.shares, m.saves
         from content_items c join lateral (select * from content_metric_snapshots s where s.content_item_id = c.id order by s.captured_at desc limit 1) m on true
         order by coalesce(m.shares, 0) + coalesce(m.comments, 0) desc limit 15`;
+      performanceRows = [...performanceRows, ...arsiv];
     } catch (error) { console.error("performans verisi", error); }
     try { facts = (await db()`select deger from fabrika_ayar where anahtar = 'veri'`)[0]?.deger ?? null; } catch { /* tablo henüz yok */ }
 

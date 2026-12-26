@@ -96,6 +96,12 @@ details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 .kayit.bitti h2{text-decoration:line-through;opacity:.6}.kayit h2{margin:0}.kayit details{grid-column:1/-1;background:var(--kart)}.kayit .dugme:not(.tamam){background:var(--kart)}
 .veri{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;max-width:520px}
 .veri input{width:130px;min-height:48px;border:2px solid #D5DBE2;border-radius:14px;padding:0 14px;font-size:17px;font-weight:600;background:#fff}
+.liste{display:flex;flex-direction:column;gap:8px}
+.sayilar{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:15px;color:#33404E}.sayilar b{font-weight:700;color:var(--murekkep)}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:820px}.form h2,.genis{grid-column:1/-1}.form h2{margin:0}
+.form label{font-weight:600;font-size:15px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.form input,.form select{width:100%;min-width:0;min-height:50px;border:2px solid #D5DBE2;border-radius:14px;padding:0 14px;font:inherit;font-size:17px;color:inherit;background:#fff;appearance:none;-webkit-appearance:none}
+.hataYazi{color:#A3200D;font-weight:600}
 .sadeceSite{display:none}.bulut .sadeceSite{display:inline-block}
 a.dugme{display:inline-flex;align-items:center;color:inherit;text-decoration:none}a{color:inherit}
 textarea{width:100%;max-width:760px;font:inherit;font-size:17px;color:inherit;border:2px solid #D5DBE2;border-radius:18px;padding:14px 18px;resize:vertical;background:#fff}
@@ -109,7 +115,7 @@ textarea{width:100%;max-width:760px;font:inherit;font-size:17px;color:inherit;bo
  .yan{position:relative;top:auto;height:auto;padding:14px 0 0;background:none;overflow:visible;gap:12px}
  .marka{padding:0 16px}.marka small{display:none}
  .alt{order:-1;position:absolute;top:14px;right:12px;margin:0;padding:0;flex-direction:row;gap:4px}
- .alt .ist{padding:0 12px;background:var(--kart);font-size:14px;border-radius:22px}.alt i{display:none}
+ .alt .ist{padding:0 11px;background:var(--kart);font-size:14px;border-radius:22px}.alt i{display:none}
  .uzun{display:none}.kisa{display:inline}.marka b{font-size:0}
  .serit{display:flex;gap:8px;overflow-x:auto;padding:0 16px 2px;scrollbar-width:none;scroll-snap-type:x proximity}
  .serit::-webkit-scrollbar,.turler::-webkit-scrollbar{display:none}
@@ -126,6 +132,7 @@ textarea{width:100%;max-width:760px;font:inherit;font-size:17px;color:inherit;bo
  .kayit{grid-template-columns:1fr}.masa{display:none}
  .cubuk{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--kart);padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;box-shadow:0 -12px 30px -16px #16202B}
  .cubuk .uret{flex:1;min-height:56px;padding:0;box-shadow:none}.cubuk .geri,.cubuk .dugme{min-height:56px;background:var(--gri);border-radius:26px;padding:0 16px}
+ .formda .cubuk{display:none}.cubuk .dugme:disabled{display:none}
  .cubuk .dugme.tamam{background:var(--murekkep)}
 }
 @media(min-width:821px){.serit{display:contents}}
@@ -138,7 +145,7 @@ textarea{width:100%;max-width:760px;font:inherit;font-size:17px;color:inherit;bo
 <nav class="yan" aria-label="İstasyonlar">
 <div class="marka"><div class="logo">İF</div><div><b>İçerik Fabrikası</b><small>Dilara Ceylan Derneği</small></div></div>
 <div class="serit" id="serit"></div>
-<div class="alt"><button class="ist" data-git="plan" style="--r:#16202B"><span class="uzun">Haftalık plan</span><span class="kisa">Plan</span></button><button class="ist" data-git="kayit" style="--r:#16202B"><span class="uzun">Kayıtlılar</span><span class="kisa">Kayıtlı</span></button><button class="ist" data-git="veri" style="--r:#16202B"><span class="uzun">Rakamlarımız</span><span class="kisa">Rakam</span></button></div>
+<div class="alt"><button class="ist" data-git="plan" style="--r:#16202B"><span class="uzun">Haftalık plan</span><span class="kisa">Plan</span></button><button class="ist" data-git="video" style="--r:#16202B"><span class="uzun">Videolarım</span><span class="kisa">Video</span></button><button class="ist" data-git="kayit" style="--r:#16202B"><span class="uzun">Kayıtlılar</span><span class="kisa">Kayıtlı</span></button><button class="ist" data-git="veri" style="--r:#16202B"><span class="uzun">Rakamlarımız</span><span class="kisa">Rakam</span></button></div>
 </nav>
 <main class="ana">
 <div class="ust"><div class="turler" id="turler"></div><div class="eylem"><button class="geri" data-is="geri">Önceki</button><button class="uret" data-is="uret">Bir tane daha</button></div></div>
@@ -2560,7 +2567,7 @@ const istek=async(yol,yontem,govde)=>{ const r=await fetch(yol,{method:yontem||"
 async function bulutBasla(){
   if(!/^https?:$/.test(location.protocol)||!document.documentElement.dataset.site) return;
   BULUT=true; document.body.classList.add("bulut");
-  try{ const a=await istek("/api/fabrika"); YONETICI=!!a.yonetici; if(a.veri) VERI=Object.assign({},VERI_VARSAYILAN,a.veri); if(YONETICI){ await kayitEsitle(a.kayitlar||[]); } }catch(e){}
+  try{ const a=await istek("/api/fabrika"); YONETICI=!!a.yonetici; if(a.veri) VERI=Object.assign({},VERI_VARSAYILAN,a.veri); if(YONETICI){ await kayitEsitle(a.kayitlar||[]); await videoEsitle(a.videolar||[]); } }catch(e){}
 }
 async function kayitEsitle(uzak){
   const silinen=new Set(uzak.filter(x=>x.silindi).map(x=>x.id)), u=new Map(uzak.filter(x=>!x.silindi).map(x=>[x.id,x])), yerel=kayitlar(), yeni=yerel.filter(x=>!u.has(x.id)&&!silinen.has(x.id));
@@ -2581,7 +2588,7 @@ async function aiYaz(){
   const not=$("#aiNot").value.trim(), f=secili, a=(ALT[f]||[]).find(x=>x[0]===alt[f]);
   $("#out .govde").innerHTML=`<div class="bekle"><i></i><i></i><i></i></div><p class="metin" style="text-align:center;margin:auto">Araştırıyor ve yazıyor. Bir dakikaya kadar sürebilir.</p>`;
   try{
-    const g=await istek("/api/generate","POST",{mode:f,sub:a&&!["hepsi","takvim"].includes(a[0])?a[1]:"",brief:not,previousTitles:gecmis.map(d=>d.title).concat(kayitlar().map(x=>x.baslik)).slice(-12)});
+    const g=await istek("/api/generate","POST",{mode:f,sub:a&&!["hepsi","takvim"].includes(a[0])?a[1]:"",brief:not,previousTitles:gecmis.map(d=>d.title).concat(kayitlar().map(x=>x.baslik)).slice(-12),performanceRows:videolar().slice(0,20).map(v=>({baslik:v.ad,tur:turAd(v.tur),tarih:v.tarih||null,izlenme:v.izlenme,begeni:v.begeni,yorum:v.yorum,paylasim:v.paylasim,kaydetme:v.kaydetme}))});
     const d={format:f,subLabel:"Yapay zekâ",title:g.title,hook:{tip:"Yapay zekâ",metin:g.hook},concept:g.concept,cta:g.cta,note:g.note,
       dialog:(g.script||[]).map(s=>{ const m=s.match(/^([^:]{2,28}):\s+(.+)$/s); return !m||/^(sahne|görüntü|ekran|kapanış|dış ses|not)/i.test(m[1])?{who:"🎬 Sahne",line:s}:{who:/başkan|hacı/i.test(m[1])?"Hacı Abi":/sunucu|mehmet/i.test(m[1])?"Mehmet":m[1],line:m[2]}; }),
       shots:g.shots,timeline:(g.timeline||[]).map(s=>{ const m=s.match(/^([\d–\-\s]+(?:sn|saniye)?\.?)\s*:\s*(.+)$/s); return {aralik:m?m[1].trim():"•",plan:m?m[2]:s}; }),
@@ -2589,6 +2596,95 @@ async function aiYaz(){
       viral_why:g.viralScore?`Potansiyel ${g.viralScore.total}/100. ${g.viralScore.reasoning}`:"",viral_reminders:[].concat(g.viralScore?g.viralScore.improvements:[],g.trendInsights||[]),kaynaklar:(g.trendSources||[]).filter(k=>/^https:\/\//.test(k.url))};
     gorunum="icerik"; gecmis=gecmis.slice(0,yer+1); gecmis.push(d); yer=gecmis.length-1; goster(d);
   }catch(e){ if(e.kod===401) YONETICI=false; aiSayfa(e.message); }
+}
+
+/* ===== VİDEOLARIM — sayıları sen girersin, haftanın 4 videosunu fabrika seçer ===== */
+const TOHUM=[["Aylık yapılanlar","chat|ay"],["O mu bu mu","chat|omubumu"],["Animasyon pasaparola","chat|pasaparola"],["Soba kurulumu","dist|soba"],["Ev teslimi","dist|esya"],["Çocuklarla yemek","dist|yemek"]];
+const videolar=()=>depoOku("fabrika_video",null)||TOHUM.map((x,i)=>({id:i+1,g:1,ad:x[0],tur:x[1],tarih:"",izlenme:PERFORMANS[i].izlenme,begeni:PERFORMANS[i].begeni,yorum:PERFORMANS[i].yorum,paylasim:null,kaydetme:null}));
+const SAYILAR=[["izlenme","İzlenme"],["begeni","Beğeni"],["yorum","Yorum"],["paylasim","Paylaşım"],["kaydetme","Kaydetme"]];
+const turListe=()=>ORDER.filter(f=>f!=="kombin").map(f=>[f,(ALT[f]||[["",FORMATS[f].label]]).filter(a=>!["hepsi","takvim","fikir"].includes(a[0]))]);
+const turAd=t=>{ const [f,a]=String(t).split("|"), x=(ALT[f]||[]).find(y=>y[0]===a); return !FORMATS[f]?"Diğer":FORMATS[f].label+(x?", "+x[1]:""); };
+const turKisa=t=>turAd(t).split(", ").slice(1).join(", ")||turAd(t);
+const binlik=n=>Math.round(n).toLocaleString("tr-TR"), oranYaz=n=>n.toLocaleString("tr-TR",{maximumFractionDigits:1});
+/* "5875", "5.875", "56 bin", "56,3 B", "1,2 Mn" */
+function sayiOku(s){ s=String(s||"").trim().toLocaleLowerCase("tr-TR"); if(!s) return null; if(/^\d+$/.test(s)) return +s; if(/^\d{1,3}([.,]\d{3})+$/.test(s)) return +s.replace(/[.,]/g,""); const m=s.match(/^(\d+(?:[.,]\d+)?)\s*(b|bin|k|m|mn|milyon)$/); return m?Math.round(parseFloat(m[1].replace(",","."))*(/^m/.test(m[2])?1e6:1e3)):NaN; }
+const bugun=()=>{ const d=new Date(); return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+const taze=v=>!!v.tarih&&(Date.parse(bugun())-Date.parse(v.tarih))/864e5<3;
+/* türleri sırala: az videolu tür ortalamaya doğru çekilir, tek videoyla şampiyon olmak zorlaşır */
+function sirala(L,f){
+  const p=L.map(v=>[v.tur,f(v)]).filter(x=>x[1]!=null&&isFinite(x[1])).map(x=>[x[0],Math.log(x[1]+.1)]); if(!p.length) return [];
+  const ort=p.reduce((a,x)=>a+x[1],0)/p.length, G={}; p.forEach(x=>(G[x[0]]=G[x[0]]||[]).push(x[1]));
+  return Object.entries(G).map(([tur,z])=>{ const t=z.reduce((a,b)=>a+b,0); return {tur,n:z.length,puan:(t+ort)/(z.length+1),deger:Math.exp(t/z.length)-.1}; }).sort((a,b)=>b.puan-a.puan);
+}
+function ogren(){
+  const L=videolar().filter(v=>v.izlenme>0&&!taze(v)&&FORMATS[String(v.tur).split("|")[0]]), bin=k=>v=>v[k]==null?null:v[k]/v.izlenme*1000;
+  const pay=L.filter(v=>v.paylasim!=null).length>=4;
+  return {L,pay,yay:sirala(L,v=>v.izlenme),kon:sirala(L,bin(pay?"paylasim":"yorum")),neyle:pay?"paylaşım":"yorum"};
+}
+const kacVideo=n=>n===1?"tek videoya bakarak":n+" videoya bakarak";
+function haftaninDordu(){
+  const o=ogren(), st=t=>t.split("|")[0], R=[]; if(o.L.length<3) return null;
+  const y=o.yay[0], k=o.kon.find(x=>x.tur!==y.tur); if(!k) return null;
+  R.push([y.tur,"Yayılan: "+turAd(y.tur),`Ortalama ${binlik(y.deger)} izlenme, ${kacVideo(y.n)}.`]);
+  R.push([k.tur,(o.pay?"Paylaştıran: ":"Konuşturan: ")+turAd(k.tur),`1000 izlenmede ${oranYaz(k.deger)} ${o.neyle}, ${kacVideo(k.n)}.`]);
+  const g=o.yay.find(x=>st(x.tur)!==st(k.tur));
+  if(g) R.push([k.tur,`Birleşim: ${turKisa(g.tur)} görüntüsü + ${turKisa(k.tur)}`,`Görüntüde "${turKisa(g.tur)}" olsun, üstüne "${turKisa(k.tur)}" konuşmasını koy.`]);
+  else { const z=o.yay[1]; if(z&&z.tur!==k.tur) R.push([z.tur,"İkinci yayılan: "+turAd(z.tur),`Ortalama ${binlik(z.deger)} izlenme, ${kacVideo(z.n)}.`]); }
+  const denenen=new Set(videolar().map(v=>v.tur)), aday=turListe().filter(x=>!["ramazan"].includes(x[0])&&(x[0]!=="trend"||trendGecerli().length)).flatMap(x=>x[1].map(a=>x[0]+"|"+a[0])).filter(t=>!denenen.has(t));
+  if(aday.length){ const h=Math.floor((Date.now()/864e5+3)/7), t=aday[(h*7)%aday.length]; R.push([t,"Deneme: "+turAd(t),"Bunu henüz denemedin. Tutup tutmadığını sayılar söyler."]); }
+  return R;
+}
+let duzen=null;
+function videoForm(v){
+  const q=s=>esc(s==null?"":s).replace(/"/g,"&quot;");
+  return `<form id="videoForm" class="form" novalidate><h2>${v.id?"Videoyu güncelle":"Yeni video"}</h2>
+  <label class="genis">Ne videosu?<input id="vAd" maxlength="120" value="${q(v.ad)}" placeholder="Örnek: Soba kurduk"></label>
+  <label>Türü<select id="vTur"><option value="">Seç</option>${turListe().map(([f,A])=>A.length===1&&!A[0][0]?`<option value="${f}|"${v.tur===f+"|"?" selected":""}>${esc(FORMATS[f].label)}</option>`:`<optgroup label="${esc(FORMATS[f].label)}">${A.map(a=>`<option value="${f}|${a[0]}"${v.tur===f+"|"+a[0]?" selected":""}>${esc(a[1])}</option>`).join("")}</optgroup>`).join("")}<option value="diger|"${v.tur==="diger|"?" selected":""}>Diğer</option></select></label>
+  <label>Yayın tarihi<input id="vTarih" type="date" max="${bugun()}" value="${q(v.tarih)}"></label>
+  ${SAYILAR.map(s=>`<label>${s[1]}<input id="v_${s[0]}" autocomplete="off" inputmode="decimal" value="${q(v[s[0]])}"></label>`).join("")}
+  <p class="genis not">Instagram'da videoyu aç, istatistiklerine bak. Bilmediğin sayıyı boş bırak, sıfır yazma.</p><p class="genis hataYazi" id="vHata" role="alert" hidden></p>
+  <div class="sira genis"><button class="uret">Kaydet</button><button type="button" class="dugme" data-w="vazgec">Vazgeç</button></div></form>`;
+}
+function videoSayfa(){
+  gorunum="video";
+  const L=videolar().slice().sort((a,b)=>(b.tarih||"").localeCompare(a.tarih||"")||b.id-a.id), o=ogren(), eksik=L.filter(v=>v.paylasim==null).length, son3=o.yay.length>3?o.yay[o.yay.length-1]:null;
+  let g=duzen?videoForm(duzen):`<div class="sira"><button class="uret" data-w="yeni">Video ekle</button><button class="dugme" data-git="plan">Haftanın 4 videosu</button></div>`;
+  if(BULUT&&!YONETICI) g+=girisKutusu("Giriş yapmazsan yazdıkların yalnızca bu cihazda kalır.");
+  if(!duzen){
+    g+=o.L.length<3?par("Haftanın videolarını seçebilmem için en az 3 video gir."):blok("Sayılar ne diyor",satirlar([["En çok yayılan",turAd(o.yay[0].tur),"ortalama "+binlik(o.yay[0].deger)+" izlenme, "+kacVideo(o.yay[0].n)]].concat(o.kon.length?[[o.pay?"En çok paylaşılan":"En çok konuşturan",turAd(o.kon[0].tur),`1000 izlenmede ${oranYaz(o.kon[0].deger)} ${o.neyle}, ${kacVideo(o.kon[0].n)}`]]:[],son3?[["En az yayılan",turAd(son3.tur),"ortalama "+binlik(son3.deger)+" izlenme, "+kacVideo(son3.n)]]:[]))+(o.L.length<12?`<p class="not">Şimdilik ${o.L.length} video var, bunlar ipucu. 12 videodan sonra daha güvenilir olur.</p>`:""));
+    if(eksik) g+=`<p class="not">${eksik} videonun paylaşım sayısı eksik. Yeni insanlara ulaşmada en çok o işe yarar, girebildiğini gir.</p>`;
+    g+=blok("Videoların",L.length?`<div class="liste">${L.map(v=>`<div class="kayit"><div><div class="kucuk not">${esc(turAd(v.tur))}${v.tarih?" · "+new Date(v.tarih+"T12:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long"}):""}${taze(v)?" · sayılar henüz taze, 3 gün sonra güncelle":""}</div><h2>${esc(v.ad)}</h2><div class="sayilar">${SAYILAR.filter(s=>v[s[0]]!=null).map(s=>`<span><b>${binlik(v[s[0]])}</b> ${s[1].toLocaleLowerCase("tr-TR")}</span>`).join("")}</div></div><div class="sira"><button class="dugme" data-w="duzenle" data-id="${v.id}">Güncelle</button><button class="dugme" data-w="sil" data-id="${v.id}">Sil</button></div></div>`).join("")}</div>`:par("Henüz video yok."));
+  }
+  yaz(sayfa("Videolarım",duzen?"Sayıları yaz":L.length+" video",g));
+}
+function videoAc(v){ duzen=v; videoSayfa(); const a=$("#vAd"); if(a&&!v.ad) a.focus(); }
+function kayittanVideo(x){ let en=x.vt||""; if(!en) turListe().forEach(([f,A])=>{ if(String(x.tur).includes(FORMATS[f].label)){ const a=A.find(y=>y[0]&&String(x.tur).includes(y[1])); en=a?f+"|"+a[0]:A.length===1&&!A[0][0]?f+"|":en; } }); videoAc({ad:x.baslik.trim().slice(0,120),tur:en,tarih:bugun()}); }
+const videoGonder=v=>YONETICI?istek("/api/fabrika","PUT",{video:v}).catch(()=>{}):Promise.resolve();
+document.addEventListener("submit",e=>{
+  if(e.target.id!=="videoForm") return; e.preventDefault();
+  const h=$("#vHata"), de=(t,i)=>{ h.textContent=t; h.hidden=false; $(i).focus(); };
+  const v={id:duzen.id||Date.now(),g:Date.now(),ad:$("#vAd").value.trim(),tur:$("#vTur").value,tarih:$("#vTarih").value};
+  if(!v.ad) return de("Videoya bir isim yaz.","#vAd"); if(!v.tur) return de("Türünü seç.","#vTur");
+  for(const s of SAYILAR){ v[s[0]]=sayiOku($("#v_"+s[0]).value); if(Number.isNaN(v[s[0]])) return de(s[1]+" sayısını anlayamadım. 5600 ya da 5,6 bin gibi yaz.","#v_"+s[0]); }
+  if(!v.izlenme) return de("İzlenme sayısını yaz.","#v_izlenme");
+  if(v.begeni>v.izlenme) return de("Beğeni izlenmeden fazla görünüyor, sayıları kontrol et.","#v_begeni");
+  if(!depoYaz("fabrika_video",[v].concat(videolar().filter(x=>x.id!==v.id)))&&!YONETICI) return de("Bu tarayıcı kayda izin vermiyor.","#vAd");
+  videoGonder(v); duzen=null; videoSayfa();
+});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-w]"); if(!b) return; const w=b.dataset.w, id=+b.dataset.id;
+  if(w==="yeni") videoAc({ad:"",tur:"",tarih:bugun()});
+  else if(w==="vazgec"){ duzen=null; videoSayfa(); }
+  else if(w==="duzenle") videoAc(videolar().find(x=>x.id===id));
+  else if(w==="kayittan"){ const x=kayitlar().find(y=>y.id===id); if(x) kayittanVideo(x); }
+  else if(w==="ac"){ const [f,a]=b.dataset.t.split("|"); secili=f; if(a) alt[f]=a; hatirla(); uret(); }
+  else if(w==="sil"){ if(b.textContent==="Sil"){ b.textContent="Emin misin?"; setTimeout(()=>{ if(b.isConnected) b.textContent="Sil"; },2500); return; }
+    depoYaz("fabrika_video",videolar().filter(x=>x.id!==id)); if(YONETICI) istek("/api/fabrika?video="+id,"DELETE").catch(()=>{}); const y=scrollY; videoSayfa(); scrollTo(0,y); }
+});
+async function videoEsitle(uzak){
+  const U=new Map(uzak.map(x=>[x.id,x])), M=new Map(uzak.filter(x=>!x.silindi).map(x=>[x.id,x]));
+  for(const v of videolar()){ const u=U.get(v.id); if(!u||(!u.silindi&&v.g>u.g)){ M.set(v.id,v); await videoGonder(v); } }
+  depoYaz("fabrika_video",[...M.values()]); if(gorunum==="video"&&!duzen) videoSayfa(); else if(gorunum==="plan") SAYFA.plan();
 }
 
 /* ===== ARAYÜZ ===== */
@@ -2611,6 +2707,7 @@ const buyuk=s=>{ s=String(s||""); return s.charAt(0).toLocaleUpperCase("tr-TR")+
 
 $("#serit").innerHTML=ORDER.map(f=>`<button class="ist" data-f="${f}" style="--r:${FORMATS[f].renk}"><i></i>${esc(FORMATS[f].label)}<small>${SAYI[f]}</small></button>`).join("");
 function menuYenile(){
+  document.body.classList.toggle("formda",gorunum==="video"&&!!duzen);
   $$("#serit .ist").forEach(b=>b.setAttribute("aria-current",gorunum==="icerik"&&b.dataset.f===secili));
   $$("[data-git]").forEach(b=>b.setAttribute("aria-current",gorunum===b.dataset.git));
   document.documentElement.style.setProperty("--renk",FORMATS[secili].renk);
@@ -2676,12 +2773,12 @@ function goster(d){
 }
 const sayfa=(ust,b,ic)=>`<article class="kart"><header class="bas"><div><div class="kunye">${esc(ust)}</div><h1>${esc(b)}</h1></div></header><div class="govde">${ic}</div></article>`;
 const SAYFA={
-  plan(){ const say=(n,b)=>n.toLocaleString("tr-TR",{maximumFractionDigits:b});
-    yaz(sayfa("Haftalık plan","Haftada 4 video",blok("",satirlar(STRATEGY.weekly.map(w=>[w.gun+" "+w.saat,w.aciklama,FORMATS[w.fmt].label])))
-     +blok("Bizim hesapta ne tuttu",satirlar(PERFORMANS.map(x=>[x.ad,`1000 izlenmede ${say(x.yorum/x.izlenme*1000,1)} yorum, ${say(x.begeni/x.izlenme*1000,0)} beğeni`,say(x.izlenme,0)+" izlenme"])))
+  plan(){ const D=haftaninDordu();
+    yaz(sayfa("Haftalık plan","Haftada 4 video",(D?blok("Bu hafta bunları çek",`<div class="liste">${D.map((x,i)=>{ const w=STRATEGY.weekly[i]; return `<div class="kayit"><div>${w?`<div class="kucuk not">${esc(w.gun+" "+w.saat)}</div>`:""}<h2>${esc(x[1])}</h2><p class="metin">${esc(x[2])}</p></div><button class="dugme" data-w="ac" data-t="${x[0]}">Fikir aç</button></div>`; }).join("")}</div>`)+`<div class="sira"><button class="dugme" data-git="video">Videolarımı güncelle</button></div>`:blok("",satirlar(STRATEGY.weekly.map(w=>[w.gun+" "+w.saat,w.aciklama,FORMATS[w.fmt].label])))+`<div class="sira"><button class="dugme" data-git="video">Video ekle</button></div>`)
      +blok("",ayrinti("Strateji notları",madde(STRATEGY.tips))))); },
   kayit(){ const k=kayitlar(), b=k.filter(x=>x.cekildi).length;
-    yaz(sayfa("Kayıtlılar",k.length?`${k.length} içerik, ${b} çekildi`:"Henüz kayıt yok",k.length?k.map(x=>`<div class="kayit${x.cekildi?" bitti":""}"><div><div class="kucuk not">${esc(x.tur)}</div><h2>${esc(x.baslik)}</h2></div><div class="sira"><button class="dugme${x.cekildi?" tamam":""}" data-k="cek" data-id="${x.id}">${x.cekildi?"Çekildi":"Çekildi yap"}</button><button class="dugme" data-k="kop" data-id="${x.id}">Kopyala</button><button class="dugme" data-k="sil" data-id="${x.id}">Sil</button></div>${ayrinti("İçeriği aç",`<div class="pre">${esc(x.metin)}</div>`)}</div>`).join(""):par("Beğendiğin içerikte Kaydet'e bas, burada birikir. Çektikçe işaretlersin."))); },
+    yaz(sayfa("Kayıtlılar",k.length?`${k.length} içerik, ${b} çekildi`:"Henüz kayıt yok",k.length?k.map(x=>`<div class="kayit${x.cekildi?" bitti":""}"><div><div class="kucuk not">${esc(x.tur)}</div><h2>${esc(x.baslik)}</h2></div><div class="sira"><button class="dugme${x.cekildi?" tamam":""}" data-k="cek" data-id="${x.id}">${x.cekildi?"Çekildi":"Çekildi yap"}</button>${x.cekildi?`<button class="dugme" data-w="kayittan" data-id="${x.id}">Sayılarını gir</button>`:""}<button class="dugme" data-k="kop" data-id="${x.id}">Kopyala</button><button class="dugme" data-k="sil" data-id="${x.id}">Sil</button></div>${ayrinti("İçeriği aç",`<div class="pre">${esc(x.metin)}</div>`)}</div>`).join(""):par("Beğendiğin içerikte Kaydet'e bas, burada birikir. Çektikçe işaretlersin."))); },
+  video(){ duzen=null; videoSayfa(); },
   veri(){ yaz(sayfa("Rakamlarımız","Derneğin gerçek rakamları",par("İçeriklerdeki sayılar buradan gelir. Değiştikçe güncelle.")+`<div>${Object.keys(VERI_ETIKET).map(k=>`<label class="veri"><span>${esc(VERI_ETIKET[k])}</span><input data-v="${k}" value="${esc(VERI[k]).replace(/"/g,"&quot;")}"></label>`).join("")}</div><div class="sira"><button class="uret" id="veriKaydet">Kaydet</button></div>`+(BULUT?blok("Yönetim",YONETICI?`<p class="metin">Giriş yaptın. Kayıtlıların ve bu rakamlar bütün cihazlarında aynı.</p><div class="sira" style="margin-top:12px"><a class="dugme" href="/dashboard">Veri merkezi</a><a class="dugme" href="/studyo">Eski v6 ekranı</a></div>`:`<p class="metin">Giriş yaparsan kayıtlıların telefonda ve bilgisayarda aynı olur, yapay zekâ açılır.</p><div class="sira" style="margin-top:12px"><a class="dugme" href="/login?next=/">Yönetici girişi</a></div>`):""))); }
 };
 function git(s){ gorunum=s; SAYFA[s](); }
@@ -2696,7 +2793,7 @@ document.addEventListener("click",e=>{
   else if(b.id==="aiYaz") aiYaz();
   else if(v.is==="geri"&&yer>=0){ if(gorunum==="icerik"){ if(yer<1) return; yer--; } const d=gecmis[yer]; secili=d.format; gorunum="icerik"; goster(d); }
   else if(v.is==="kopyala"){ kopyala(buildPlainText(gecmis[yer])); kisaMesaj(b,"Kopyalandı"); }
-  else if(v.is==="kaydet"&&gecmis[yer]){ const d=gecmis[yer]; if(d._k){ depoYaz("fabrika_kayit",kayitlar().filter(x=>x.id!==d._k)); bulutSil(d._k); d._k=null; menuYenile(); } else if(kaydet(d)){ d._k=kayitlar()[0].id; bulutKayit(kayitlar()[0]); menuYenile(); } else kisaMesaj(b,"Kaydedilemedi"); }
+  else if(v.is==="kaydet"&&gecmis[yer]){ const d=gecmis[yer]; if(d._k){ depoYaz("fabrika_kayit",kayitlar().filter(x=>x.id!==d._k)); bulutSil(d._k); d._k=null; menuYenile(); } else if(kaydet(d)){ const l=kayitlar(), a=alt[d.format]; l[0].vt=a&&["hepsi","takvim","fikir"].includes(a)?"":d.format==="kombin"?"":d.format+"|"+(a||""); depoYaz("fabrika_kayit",l); d._k=l[0].id; bulutKayit(kayitlar()[0]); menuYenile(); } else kisaMesaj(b,"Kaydedilemedi"); }
   else if(v.k){ let l=kayitlar(); const x=l.find(y=>String(y.id)===v.id); if(!x) return;
     if(v.k==="kop"){ kopyala(x.metin); kisaMesaj(b,"Kopyalandı"); return; }
     if(v.k==="cek"){ x.cekildi=!x.cekildi; bulutKayit(x); } else if(b.textContent==="Sil"){ b.textContent="Emin misin?"; setTimeout(()=>{ if(b.isConnected) b.textContent="Sil"; },2500); return; } else { l=l.filter(y=>y!==x); bulutSil(x.id); }

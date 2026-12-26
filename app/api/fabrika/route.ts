@@ -11,25 +11,29 @@ function tablolar() {
     const sql = db();
     hazir = sql`create table if not exists fabrika_kayit (id bigint primary key, icerik jsonb not null, silindi boolean not null default false, guncellendi timestamptz not null default now())`
       .then(() => sql`create table if not exists fabrika_ayar (anahtar text primary key, deger jsonb not null, guncellendi timestamptz not null default now())`)
+      .then(() => sql`create table if not exists fabrika_video (id bigint primary key, icerik jsonb not null, silindi boolean not null default false, guncellendi timestamptz not null default now())`)
       .catch((error: unknown) => { hazir = undefined; throw error; });
   }
   return hazir;
 }
 async function yoneticiMi() { try { await requireAdmin(); return true; } catch { return false; } }
 const kisalt = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : "");
+const adet = (v: unknown) => (typeof v === "number" && Number.isSafeInteger(v) && v >= 0 ? v : null);
 const yetkisiz = () => NextResponse.json({ error: "Yönetici girişi gerekiyor." }, { status: 401 });
 const hata = (error: unknown) => { console.error("fabrika", error); return NextResponse.json({ error: "Kayıt sunucusuna ulaşılamadı." }, { status: 500 }); };
 
-// Rakamlar herkese açık; kayıtlılar yalnızca yöneticiye döner.
+// Rakamlar herkese açık; kayıtlılar ve videolar yalnızca yöneticiye döner.
 export async function GET() {
   try {
     await tablolar();
     const sql = db(), yonetici = await yoneticiMi();
     const ayar = await sql`select deger from fabrika_ayar where anahtar = 'veri'`;
     const satirlar = yonetici ? await sql`select id, icerik, silindi from fabrika_kayit order by id desc limit 1000` : [];
+    const videolar = yonetici ? await sql`select id, icerik, silindi from fabrika_video order by id desc limit 2000` : [];
     return NextResponse.json({
       yonetici, veri: ayar[0]?.deger ?? null,
-      kayitlar: satirlar.map(s => s.silindi ? { id: Number(s.id), silindi: true } : { ...(s.icerik as object), id: Number(s.id) })
+      kayitlar: satirlar.map(s => s.silindi ? { id: Number(s.id), silindi: true } : { ...(s.icerik as object), id: Number(s.id) }),
+      videolar: videolar.map(s => s.silindi ? { id: Number(s.id), silindi: true } : { ...(s.icerik as object), id: Number(s.id) })
     });
   } catch (error) { return hata(error); }
 }
@@ -44,9 +48,16 @@ export async function PUT(request: Request) {
       await sql`insert into fabrika_ayar(anahtar, deger) values('veri', ${sql.json(veri)}) on conflict(anahtar) do update set deger = excluded.deger, guncellendi = now()`;
       return NextResponse.json({ ok: true });
     }
+    if (govde?.video) {
+      const v = govde.video, vid = Number(v.id);
+      if (!Number.isSafeInteger(vid) || vid <= 0 || !kisalt(v.ad, 1)) return NextResponse.json({ error: "Geçersiz video." }, { status: 400 });
+      const icerik = { g: adet(v.g) ?? 0, ad: kisalt(v.ad, 120), tur: kisalt(v.tur, 40), tarih: /^\d{4}-\d{2}-\d{2}$/.test(String(v.tarih)) ? String(v.tarih) : "", izlenme: adet(v.izlenme), begeni: adet(v.begeni), yorum: adet(v.yorum), paylasim: adet(v.paylasim), kaydetme: adet(v.kaydetme) };
+      await sql`insert into fabrika_video(id, icerik) values(${vid}, ${sql.json(icerik)}) on conflict(id) do update set icerik = excluded.icerik, guncellendi = now()`;
+      return NextResponse.json({ ok: true });
+    }
     const k = govde?.kayit, id = Number(k?.id);
     if (!Number.isSafeInteger(id) || id <= 0) return NextResponse.json({ error: "Geçersiz kayıt." }, { status: 400 });
-    const icerik = { baslik: kisalt(k.baslik, 300), tur: kisalt(k.tur, 200), metin: kisalt(k.metin, 30000), cekildi: k.cekildi === true };
+    const icerik = { baslik: kisalt(k.baslik, 300), tur: kisalt(k.tur, 200), metin: kisalt(k.metin, 30000), cekildi: k.cekildi === true, vt: kisalt(k.vt, 40) };
     await sql`insert into fabrika_kayit(id, icerik) values(${id}, ${sql.json(icerik)}) on conflict(id) do update set icerik = excluded.icerik, guncellendi = now()`;
     return NextResponse.json({ ok: true });
   } catch (error) { return hata(error); }
@@ -54,8 +65,14 @@ export async function PUT(request: Request) {
 
 export async function DELETE(request: Request) {
   if (!(await yoneticiMi())) return yetkisiz();
-  const id = Number(new URL(request.url).searchParams.get("id"));
+  const aranan = new URL(request.url).searchParams, video = aranan.has("video");
+  const id = Number(aranan.get(video ? "video" : "id"));
   if (!Number.isSafeInteger(id) || id <= 0) return NextResponse.json({ error: "Geçersiz kayıt." }, { status: 400 });
-  try { await tablolar(); await db()`update fabrika_kayit set silindi = true, guncellendi = now() where id = ${id}`; return NextResponse.json({ ok: true }); }
+  try {
+    await tablolar();
+    if (video) await db()`update fabrika_video set silindi = true, guncellendi = now() where id = ${id}`;
+    else await db()`update fabrika_kayit set silindi = true, guncellendi = now() where id = ${id}`;
+    return NextResponse.json({ ok: true });
+  }
   catch (error) { return hata(error); }
 }
