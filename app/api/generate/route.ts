@@ -124,7 +124,7 @@ export async function POST(request: NextRequest) {
       ? body.previousTitles.filter((x: unknown) => typeof x === "string").slice(0, 12)
       : [];
     let performanceRows = Array.isArray(body.performanceRows)
-      ? body.performanceRows.slice(0, 20)
+      ? body.performanceRows.slice(0, 100)
       : [];
     let facts: unknown = null;
     try {

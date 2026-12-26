@@ -2591,7 +2591,7 @@ async function aiYaz(){
   const not=$("#aiNot").value.trim(), f=secili, a=(ALT[f]||[]).find(x=>x[0]===alt[f]);
   $("#out .govde").innerHTML=`<div class="bekle"><i></i><i></i><i></i></div><p class="metin" style="text-align:center;margin:auto">Araştırıyor ve yazıyor. Bir dakikaya kadar sürebilir.</p>`;
   try{
-    const g=await istek("/api/generate","POST",{mode:f,sub:a&&!["hepsi","takvim"].includes(a[0])?a[1]:"",brief:not,previousTitles:gecmis.map(d=>d.title).concat(kayitlar().map(x=>x.baslik)).slice(-12),performanceRows:videolar().slice(0,20).map(v=>({baslik:v.ad,tur:turAd(v.tur),tarih:v.tarih||null,izlenme:v.izlenme,begeni:v.begeni,yorum:v.yorum,paylasim:v.paylasim,kaydetme:v.kaydetme}))});
+    const g=await istek("/api/generate","POST",{mode:f,sub:a&&!["hepsi","takvim"].includes(a[0])?a[1]:"",brief:not,previousTitles:gecmis.map(d=>d.title).concat(kayitlar().map(x=>x.baslik)).slice(-12),performanceRows:videolar().slice().sort((a,b)=>(b.tarih||"").localeCompare(a.tarih||"")).slice(0,100).map(v=>({baslik:v.ad,tur:turAd(v.tur),tarih:v.tarih||null,izlenme:v.izlenme,begeni:v.begeni,yorum:v.yorum,paylasim:v.paylasim,kaydetme:v.kaydetme}))});
     const d={format:f,subLabel:"Yapay zekâ",title:g.title,hook:{tip:"Yapay zekâ",metin:g.hook},concept:g.concept,cta:g.cta,note:g.note,
       dialog:(g.script||[]).map(s=>{ const m=s.match(/^([^:]{2,28}):\s+(.+)$/s); return !m||/^(sahne|görüntü|ekran|kapanış|dış ses|not)/i.test(m[1])?{who:"🎬 Sahne",line:s}:{who:/başkan|hacı/i.test(m[1])?"Hacı Abi":/sunucu|mehmet/i.test(m[1])?"Mehmet":m[1],line:m[2]}; }),
       shots:g.shots,timeline:(g.timeline||[]).map(s=>{ const m=s.match(/^([\d–\-\s]+(?:sn|saniye)?\.?)\s*:\s*(.+)$/s); return {aralik:m?m[1].trim():"•",plan:m?m[2]:s}; }),
@@ -2651,7 +2651,7 @@ function videoForm(v){
 function videoSayfa(){
   gorunum="video";
   const L=videolar().slice().sort((a,b)=>(b.tarih||"").localeCompare(a.tarih||"")||b.id-a.id), o=ogren(), eksik=L.filter(v=>v.paylasim==null).length, son3=o.yay.length>3?o.yay[o.yay.length-1]:null;
-  let g=duzen?videoForm(duzen):`<div class="sira"><button class="uret" data-w="yeni">Video ekle</button><button class="dugme" data-git="plan">Haftanın 4 videosu</button></div>`;
+  let g=duzen?videoForm(duzen):`<div class="sira"><button class="uret" data-w="yeni">Video ekle</button><button class="dugme" data-git="plan">Haftanın 4 videosu</button><button class="dugme" data-w="kopya">Verileri kopyala</button></div>`;
   if(BULUT&&!YONETICI) g+=girisKutusu("Giriş yapmazsan yazdıkların yalnızca bu cihazda kalır.");
   if(!duzen){
     g+=o.L.length<3?par("Haftanın videolarını seçebilmem için en az 3 video gir."):blok("Sayılar ne diyor",satirlar([["En çok yayılan",turAd(o.yay[0].tur),"ortalama "+binlik(o.yay[0].deger)+" izlenme, "+kacVideo(o.yay[0].n)]].concat(o.kon.length?[[o.pay?"En çok paylaşılan":"En çok konuşturan",turAd(o.kon[0].tur),`1000 izlenmede ${oranYaz(o.kon[0].deger)} ${o.neyle}, ${kacVideo(o.kon[0].n)}`]]:[],son3?[["En az yayılan",turAd(son3.tur),"ortalama "+binlik(son3.deger)+" izlenme, "+kacVideo(son3.n)]]:[]))+(o.L.length<12?`<p class="not">Şimdilik ${o.L.length} video var, bunlar ipucu. 12 videodan sonra daha güvenilir olur.</p>`:""));
@@ -2662,6 +2662,7 @@ function videoSayfa(){
 }
 function videoAc(v){ duzen=v; videoSayfa(); const a=$("#vAd"); if(a&&!v.ad) a.focus(); }
 function kayittanVideo(x){ let en=x.vt||""; if(!en) turListe().forEach(([f,A])=>{ if(String(x.tur).includes(FORMATS[f].label)){ const a=A.find(y=>y[0]&&String(x.tur).includes(y[1])); en=a?f+"|"+a[0]:A.length===1&&!A[0][0]?f+"|":en; } }); videoAc({ad:x.baslik.trim().slice(0,120),tur:en,tarih:bugun()}); }
+const videoTablo=()=>["tarih;tür;ad;izlenme;beğeni;yorum;paylaşım;kaydetme"].concat(videolar().slice().sort((a,b)=>(b.tarih||"").localeCompare(a.tarih||"")).map(v=>[v.tarih,turAd(v.tur),String(v.ad).replace(/[;\n]/g," ")].concat(SAYILAR.map(s=>v[s[0]]==null?"":v[s[0]])).join(";"))).join("\n");
 const videoGonder=v=>YONETICI?istek("/api/fabrika","PUT",{video:v}).catch(()=>{}):Promise.resolve();
 document.addEventListener("submit",e=>{
   if(e.target.id!=="videoForm") return; e.preventDefault();
@@ -2676,7 +2677,8 @@ document.addEventListener("submit",e=>{
 });
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-w]"); if(!b) return; const w=b.dataset.w, id=+b.dataset.id;
-  if(w==="yeni") videoAc({ad:"",tur:"",tarih:bugun()});
+  if(w==="kopya"){ kopyala(videoTablo()); kisaMesaj(b,"Kopyalandı"); }
+  else if(w==="yeni") videoAc({ad:"",tur:"",tarih:bugun()});
   else if(w==="vazgec"){ duzen=null; videoSayfa(); }
   else if(w==="duzenle") videoAc(videolar().find(x=>x.id===id));
   else if(w==="kayittan"){ const x=kayitlar().find(y=>y.id===id); if(x) kayittanVideo(x); }
