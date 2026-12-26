@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { ADMIN_USER_ID } from "@/lib/db";
 
 const COOKIE = "v6_admin_session";
-const MAX_AGE = 60 * 60 * 24 * 7;
+const MAX_AGE = 60 * 60 * 24 * 60;
 
 function secret() {
   const value = process.env.V6_SESSION_SECRET;

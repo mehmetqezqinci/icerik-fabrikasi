@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 type Mode = "chat" | "dist" | "fun" | "viral" | "emanet" | "etkinlik" | "kombin" | "roportaj" | "ramazan" | "trend";
 type Generated = {
@@ -185,7 +185,7 @@ export async function POST(request: NextRequest) {
     const apiRequest = {
       model,
       store: false,
-      max_output_tokens: 4800,
+      max_output_tokens: 12000,
       input: [
         { role: "system" as const, content: system },
         { role: "user" as const, content: JSON.stringify(user) }
@@ -209,6 +209,7 @@ export async function POST(request: NextRequest) {
     } else {
       response = await client.responses.create(apiRequest);
     }
+    if (response.status === "incomplete" && !response.output_text) throw new Error("Yapay zekâ yanıtı yarım kaldı. Bir kez daha dene.");
     const generated = parseOutput(response.output_text || "");
     const citations = (response.output as unknown as Array<{ type?: string; content?: Array<{ annotations?: Array<{ type?: string; title?: string; url?: string }> }> }>)
       .flatMap(item => item.content || [])
