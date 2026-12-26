@@ -172,6 +172,7 @@ export async function POST(request: NextRequest) {
         "Sohbet istasyonunda Başkanın en az iki ayrı, konuya özgü cevabı ve sunucunun en az bir derinleştirici takip sorusu bulunsun.",
         "Röportaj istasyonunda katılımcıların gerçek cevaplarını uydurma; soru ve kurgu planı ver.",
         "Kampanya istasyonunda altı günün her biri farklı bir anlatı işlevine sahip olsun.",
+        "Performans satırında reklamli true ise o izlenme satın alınmıştır; neyin tuttuğuna kanıt sayma.",
         "Performans verisi verilmişse önce en iyi performanslı içeriklerin konu, açılış, format ve paylaşım/kaydetme örüntülerini çıkar; bunları kopyalama, yeni bir yaratıcı açıya dönüştür. Veri olmayan sonuç iddia etme.",
         "Her içerik için ilk 1-2 saniyede görsel veya sözlü bir merak unsuru, orta bölümde ritim/merak yenilemesi ve finalde doğal bir paylaşma/yorum/kaydetme nedeni tasarla.",
         "Senaryo gerçekten çekilebilir olmalı; sahte aile hikâyesi, sahte diyalog belgeseli, doğrulanmamış rakam veya gerçekleşmemiş faaliyet üretme.",

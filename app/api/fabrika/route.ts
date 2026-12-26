@@ -51,7 +51,7 @@ export async function PUT(request: Request) {
     if (govde?.video) {
       const v = govde.video, vid = Number(v.id);
       if (!Number.isSafeInteger(vid) || vid <= 0 || !kisalt(v.ad, 1)) return NextResponse.json({ error: "Geçersiz video." }, { status: 400 });
-      const icerik = { g: adet(v.g) ?? 0, ad: kisalt(v.ad, 120), tur: kisalt(v.tur, 40), cekim: kisalt(v.cekim, 20), tarih: /^\d{4}-\d{2}-\d{2}$/.test(String(v.tarih)) ? String(v.tarih) : "", izlenme: adet(v.izlenme), begeni: adet(v.begeni), yorum: adet(v.yorum), paylasim: adet(v.paylasim), kaydetme: adet(v.kaydetme) };
+      const icerik = { g: adet(v.g) ?? 0, ad: kisalt(v.ad, 120), tur: kisalt(v.tur, 40), cekim: kisalt(v.cekim, 20), reklam: v.reklam === true, tarih: /^\d{4}-\d{2}-\d{2}$/.test(String(v.tarih)) ? String(v.tarih) : "", izlenme: adet(v.izlenme), begeni: adet(v.begeni), yorum: adet(v.yorum), paylasim: adet(v.paylasim), kaydetme: adet(v.kaydetme) };
       await sql`insert into fabrika_video(id, icerik) values(${vid}, ${sql.json(icerik)}) on conflict(id) do update set icerik = excluded.icerik, guncellendi = now()`;
       return NextResponse.json({ ok: true });
     }
