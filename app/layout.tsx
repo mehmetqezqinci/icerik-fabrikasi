@@ -5,6 +5,7 @@ export const metadata:Metadata={
  description:"Dernek için sohbet, dağıtım ve viral içerik üretim sistemi.",
  applicationName:"Dilara İçerik Fabrikası",
  manifest:"/manifest.webmanifest",
+ icons:{icon:"/icon.svg?v=2",apple:"/apple-icon.png?v=2"},
  appleWebApp:{capable:true,title:"İçerik Fabrikası",statusBarStyle:"black-translucent"},
 };
 export const viewport:Viewport={themeColor:"#101010",width:"device-width",initialScale:1,maximumScale:1,userScalable:false};

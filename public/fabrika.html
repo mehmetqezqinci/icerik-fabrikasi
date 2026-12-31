@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#F2F4F7">
 <title>İçerik Fabrikası</title>
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-icon.png?v=2">
 <meta name="apple-mobile-web-app-title" content="Fabrika">
 <meta name="description" content="Dilara Ceylan Yardım Derneği için video ve etkinlik fikirleri.">
 <style>
@@ -27,6 +27,7 @@ button:active{transform:scale(.94)}
 .yan{background:var(--kart);padding:24px 14px;display:flex;flex-direction:column;gap:3px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .marka{display:flex;align-items:center;gap:12px;padding:0 10px 18px;line-height:1.3}
 .marka b{display:block;font-weight:700}.marka small{font-size:13px;color:var(--soluk)}
+.logo svg{width:30px;height:32px;display:block}
 .logo{width:40px;height:40px;border-radius:12px;background:var(--renk);display:grid;place-items:center;font-weight:800;font-size:18px;transition:background .35s}
 .ist{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:14px;font-weight:600;font-size:15px;text-align:left}
 .ist i{width:14px;height:14px;border-radius:5px;background:var(--r);flex:none;transition:transform .3s var(--yay)}
@@ -156,7 +157,7 @@ textarea{width:100%;max-width:760px;font:inherit;font-size:17px;color:inherit;bo
 <body>
 <div class="app">
 <nav class="yan" aria-label="İstasyonlar">
-<div class="marka"><div class="logo">İF</div><div><b>İçerik Fabrikası</b><small>Dilara Ceylan Derneği</small></div></div>
+<div class="marka"><div class="logo"><svg viewBox="70 50 372 400" aria-hidden="true"><path d="M120 399V204H168V292L278 230V292L392 230V399Z" fill="currentColor" stroke="currentColor" stroke-width="30" stroke-linejoin="round"/><path d="M224.92 308.3L297.44 349L224.92 389.7Z" fill="var(--renk)" stroke="var(--renk)" stroke-width="17.75" stroke-linejoin="round"/><path transform="translate(144 123) scale(1.08)" d="M0 30C-34 6-44-10-44-26-44-42-32-52-20-52-10-52-3-46 0-38 3-46 10-52 20-52 32-52 44-42 44-26 44-10 34 6 0 30Z" fill="currentColor"/></svg></div><div><b>İçerik Fabrikası</b><small>Dilara Ceylan Derneği</small></div></div>
 <div class="serit" id="serit"></div>
 <div class="alt"><button class="ist" data-git="plan" style="--r:#16202B"><span class="uzun">Haftalık plan</span><span class="kisa">Plan</span></button><button class="ist" data-git="video" style="--r:#16202B"><span class="uzun">Videolarım</span><span class="kisa">Video</span></button><button class="ist" data-git="kayit" style="--r:#16202B"><span class="uzun">Kayıtlılar</span><span class="kisa">Kayıtlı</span></button><button class="ist" data-git="veri" style="--r:#16202B"><span class="uzun">Rakamlarımız</span><span class="kisa">Rakam</span></button></div>
 </nav>
